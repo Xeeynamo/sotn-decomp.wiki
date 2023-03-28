@@ -19,7 +19,7 @@ make extract_disk
 
 ## Build
 
-1. Run `make extract` to generate the assembly files for the functions not yet decompiled.
+1. Run `make extract` to extract the game assets and the assembly code yet to decompile.
 1. Run `make all` to compile the binaries in the `build/` directory.
 1. Run `make disk` to create a new CUE/BIN pair based on the new compiled binaries.
 
@@ -28,3 +28,30 @@ In case there are any changes in the `config/` folder, you might need to run `ma
 Some non-matching functions are present in the source preprocessed by the macro `NON_MATCHING`. You can still compile the game binaries by running `CPP_FLAGS=-DNON_MATCHING make`. In theory they might be logically equivalent in-game, but I cannot promise that. Few of them could match by tuning or changing the compiler.
 
 ## Troubleshooting
+
+### I am on Windows and I do not know how to install WSL
+
+Open an PowerShell admin command prompt and run the following:
+
+```
+dism.exe /online /enable-feature /featurename:VirtualMachinePlatform /all /norestart
+Enable-WindowsOptionalFeature -Online -FeatureName "Microsoft-Windows-Subsystem-Linux" -NoRestart
+Invoke-WebRequest -Uri "https://aka.ms/wslubuntu2204" -OutFile "ubuntu.appxbundle" -UseBasicParsing
+Add-AppxPackage -Path "ubuntu.appxbundle"
+Remove-Item -Path "ubuntu.appxbundle" -Force
+wsl --set-default-version 2
+```
+
+### I am on Windows and I get a `cannot execute binary file: Exec format error`
+
+You are most likely using WSL1. Open a command prompt and run the following:
+
+```
+wsl --set-default-version 2
+wsl -l -v
+wsl --set-version "Ubuntu-22.04" 2
+```
+
+### I am on Arch Linux
+
+You need to install the AUR packages [`cross-mipsel-linux-gnu-binutils`](https://aur.archlinux.org/packages/cross-mipsel-linux-gnu-binutils) and [`cross-mipsel-linux-gnu-gcc`](https://aur.archlinux.org/packages/cross-mipsel-linux-gnu-gcc) by cloning their repository and by running `makepkg -si`.
