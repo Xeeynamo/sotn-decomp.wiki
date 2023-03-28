@@ -14,8 +14,9 @@ The game is divided into separate modules called overlays. Overlays (`OVL` in sh
 | `8017D000` | `8017FFFF` | `BIN/WEAPON1.BIN`  | Left-hand equip program
 | `80180000` | `801DFFFF` | `ST/*/*.BIN`       | Stage program
 | `801E0000` | `801E8000` | `F_MAP.BIN`        | Castle map graphics
-| `801F0000` | `801F7800` |                   | Heap 
-| `801F????` | `801FFFF0` |                   | Stack
+| `801F0000` | `801F7800` |                    | Heap 
+| `801F????` | `801FFFF0` |                    | Stack
+| `80280000` | `80??????` |                    | Used to load debug assets
 
 ### Memory mapping (Richter)
 
@@ -48,3 +49,20 @@ Contains all the unique logic to handle map specific events, cut-scenes, enemy A
 ## Game API
 
 Exposes endpoints from different overlays in a shared memory area, so they can communicate each other indirectly.
+
+## File handling
+
+The game has three ways to load the game files.
+
+### LBA system
+
+The main way of loading any game file. In order to greatly improve loading times, the files `DRA.BIN` and `ST/SEL/SEL.BIN` host an LBA table, which contains the disk sector number and file length for all the game files. By doing so the game engine knows beforehand where files are located in the disk, so the disk head will need to move just once per file. This also mean it is not possible to rebuild the disk image with a different file order or different file size without also updating the LBA table.
+
+### PSY-Q open
+
+The classic way of opening files with the UNIX function `open`. This is only used by `main.exe` to bootstrap DRA.BIN and F_MAP.BIN. It is known to be slower than using an LBA table as it has to move the head at the beginning of the disk, look for the Primary Volume Descriptor offset and walk through the directories to resolve the chosen sector offset and file length.
+
+### Simulator
+
+Used during the development. The file path prefix is `sim:` (eg. `sim:c:\bin\f_title1.bin`). The PlayStation 1 offers drivers for the file I/O. Most likely the developers registered the driver `sim` to allow the PlayStation to load overlays on the fly from a physical hard drive to quickly iterate between new builds.
+The `main.exe` initially attempts to load `DRA.BIN` and `DRA.BIO` (formal name of F_MAP.BIN) from the simulator. If it succeeded it sets the flag at `800978AC` to a value different than `0`, effectively indicating the game needs to use the simulator instead of the LBA for all the following files.
