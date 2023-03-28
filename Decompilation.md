@@ -1,0 +1,62 @@
+# Start decompiling and contribute
+
+This page aims to help newcomers to help contributing into the project.
+
+## Set-up
+
+Be sure to follow the [Build guide](https://github.com/Xeeynamo/sotn-decomp/wiki/Build) first.
+
+Open your `~/.zshrc` or `~/.bashrc` and add the following aliases to make the process more streamlined:
+
+```
+alias sotn="make clean && make -j extract && make -j build && make expected"
+alias dec="./tools/decompile.py"
+alias differ="python3 ./tools/asm-differ/diff.py -mow3 --overlay"
+```
+
+## Function decompilation example
+
+1. Run `sotn` at least once and ensure to get all `OK`
+1. Choose a [function](https://raw.githubusercontent.com/Xeeynamo/sotn-decomp/gh-duplicates/functions.txt) to decompile
+1. Check if the function is a [duplicate](#duplicate-functions)
+1. With a CTRL+Shift+F search the function name. You will find a line which targets its assembly counterpart (eg. `INCLUDE_ASM("asm/us/st/wrp/nonmatchings/6FD0", func_801873A0);`)
+1. Run `dec func_801873A0` to decompile the function in the C code
+1. Do a `differ OVERLAY_NAME FUNCTION_NAME` and check if you have to fix any compilation error before proceeding (eg. differ st/wrp func_801873A0)
+1. When differ succeeds, you will get a screen that shows on the left how the original assembly looks like and on the right how your decompiled version translates into.
+1. Keep refactoring the code until the two assemblies match.
+1. Try refactoring and perform clean-ups while ensuring your C function still matches the original assembly code.
+1. Create a commit on your fork and make a PR!
+
+## NON_MATCHING and NON_EQUIVALENT
+
+TODO
+
+## Tips and tricks
+
+1. Use [decomp.me](https://decomp.me/) with PSY-Q 3.5. Be aware that the repo is using GCC 2.6.x, therefore the local output might be slightly wrong.
+1. The “context” section of decomp.me, is provided by the cmd `SOURCE=src/dra/42398.c make context`.
+1. Use [decomp-permuter](https://github.com/simonlindholm/decomp-permuter) to solve some mismatches.
+1. Use [this](https://github.com/mkst/sssv/wiki/Jump-Tables) and [this](https://github.com/pmret/papermario/wiki/GCC-2.8.1-Tips-and-Tricks) guide to understand how some compiler patterns work.
+1. Use the `#ifndef NON_MATCHING` if your code is logically equivalent but you cannot yet fully match it.
+
+## Jump tables
+
+See [Decompiling functions with jump tables](https://github.com/Xeeynamo/sotn-decomp/wiki/Decompiling-functions-with-jump-tables)
+
+## The `rodata` section and strings
+
+TODO
+
+## Duplicate functions
+
+Due to how the game is structured, a lot of duplicate code can be found across the different overlays. We track a [live list of duplicate functions](https://raw.githubusercontent.com/Xeeynamo/sotn-decomp/gh-duplicates/duplicates.txt). If you aim to decompile a duplicated function you might get around by just copy&pasting it into the right overlay
+
+## Resources
+
+* Project Documentation [Style Guide](https://github.com/Xeeynamo/sotn-decomp/blob/master/docs/STYLE.md)
+* List of resource for sotn <https://github.com/TalicZealot/SotN-Utilities> (speedrun oriented, but still very useful).
+* PS1’s CPU R3000 instruction [manual](https://cgi.cse.unsw.edu.au/~cs3231/doc/R3000.pdf) and [cheat sheet](https://vhouten.home.xs4all.nl/mipsel/r3000-isa.html)
+* [SOTN map viewer written in C](https://github.com/KernelEquinox/SotN-Editor)
+* [PCSX emulator with debugger](https://www.romhacking.net/utilities/267/)
+* [NO$PSX emulator with debugger](https://problemkaputt.de/psx.htm)
+* Beginner friendly MIPS video lectures [1](https://www.youtube.com/watch?v=PlavjNH_RRU&list=PLylNWPMX1lPlmEeeMdbEFQo20eHAJL8hx), [2](https://www.youtube.com/watch?v=qzSdglU0SBc&list=PLylNWPMX1lPnipZzKdCWRj2-un5xvLLdK)
