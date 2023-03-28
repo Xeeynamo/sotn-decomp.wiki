@@ -4,16 +4,16 @@ The game is divided into separate modules called overlays. Overlays (`OVL` in sh
 
 ### Memory mapping (Alucard)
 
-| Address    | End addr.  | File name         | Description
-|------------|------------|-------------------|-------------
-| `80010000` | `8009FFFF` | `main.exe`        | Hardware API, bootloader, shared memory
-| `800A0000` | `8013BFFF` | `DRA.BIN`         | Game engine
-| `8013C000` | `8016FFFF` | `BIN/ARC_F.BIN`   | Alucard spritesheet
-| `80170000` | `80179FFF` | `SERVANT/TT_*.BIN | Familiar program
-| `8017A000` | `8017CFFF` | `BIN/WEAPON0.BIN` | Right-hand equip program
-| `8017D000` | `8017FFFF` | `BIN/WEAPON1.BIN` | Left-hand equip program
-| `80180000` | `801DFFFF` | `ST/*/*.BIN`      | Stage program
-| `801E0000` | `801E8000` | `F_MAP.BIN`       | Castle map graphics
+| Address    | End addr.  | File name          | Description
+|------------|------------|--------------------|-------------
+| `80010000` | `8009FFFF` | `main.exe`         | Hardware API, bootloader, shared memory
+| `800A0000` | `8013BFFF` | `DRA.BIN`          | Game engine
+| `8013C000` | `8016FFFF` | `BIN/ARC_F.BIN`    | Alucard spritesheet
+| `80170000` | `80179FFF` | `SERVANT/TT_*.BIN` | Familiar program
+| `8017A000` | `8017CFFF` | `BIN/WEAPON0.BIN`  | Right-hand equip program
+| `8017D000` | `8017FFFF` | `BIN/WEAPON1.BIN`  | Left-hand equip program
+| `80180000` | `801DFFFF` | `ST/*/*.BIN`       | Stage program
+| `801E0000` | `801E8000` | `F_MAP.BIN`        | Castle map graphics
 | `801F0000` | `801F7800` |                   | Heap 
 | `801F????` | `801FFFF0` |                   | Stack
 
