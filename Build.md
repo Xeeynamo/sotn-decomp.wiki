@@ -54,4 +54,4 @@ wsl --set-version "Ubuntu-22.04" 2
 
 ### I am on Arch Linux
 
-You need to install the AUR packages [`cross-mipsel-linux-gnu-binutils`](https://aur.archlinux.org/packages/cross-mipsel-linux-gnu-binutils) and [`cross-mipsel-linux-gnu-gcc`](https://aur.archlinux.org/packages/cross-mipsel-linux-gnu-gcc) by cloning their repository and by running `makepkg -si`.
+You need to install the AUR packages [`cross-mipsel-linux-gnu-binutils`](https://aur.archlinux.org/packages/cross-mipsel-linux-gnu-binutils) and [`cross-mipsel-linux-gnu-gcc`](https://aur.archlinux.org/packages/cross-mipsel-linux-gnu-gcc) by cloning their repository and by running `makepkg -si`. Also be aware that there is a breaking change with make 4.4, so you are forced to install make 4.3 or less.
