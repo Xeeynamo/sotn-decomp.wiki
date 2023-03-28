@@ -8,12 +8,13 @@ cd sotn-decomp
 sudo apt-get update
 sudo apt-get install -y $(cat tools/requirements-debian.txt)
 make update-dependencies
+```
 
-Dump your US copy of the game as BIN/CUE, put it inside `sotn-decomp/disks/us`, open a terminal inside `sotn-decomp` and run the following:
+Dump your US copy of the game as BIN/CUE, put it inside `sotn-decomp/disks/us` and run the following:
 
 ```
-mv disks/*.cue disks/sotn.us.cue`
-Run `make extract_disk`
+mv disks/*.cue disks/sotn.us.cue
+make extract_disk
 ```
 
 ## Build
