@@ -18,6 +18,23 @@ The game was published multiple times into multiple platforms across the past de
 
 The build date is calculated by taking the eldest timestamp from the list of files of a given release. The Xbox Live version is virtually identical to the `us` variant, while the ports in Castlevania Requiem, the iOS and Android are emulating the `pspus` version.
 
+## us
+
+The most common version of the game. This is the version which is currently in decompilation.
+
+## saturn
+
+Ported by an external Japanese team. The folder structure is very different from the PS1 version. From a first look in a game memory dump, the structures are very similar to the PS1 counterpart.
+
+It is confirmed to use the [Sega Saturn Development Tool Kit](https://archive.org/details/segasaturn-toolkit) as SDK by looking at the following string dump:
+
+```
+00017214 FS_SBL Version 2.14 1997-04-11
+00029c44 CDC Version 1.22 1997-02-27
+0002c364 BUP Version 1.25 1997-06-20
+0002ca5C SYS Version 2.50 1997-06-10
+```
+
 ## hd
 
-This is so far the most intriguing version of the game. Found in every release of the Castlevania Dracula X Chronicles in the `PSP_GAME/ps/hdbin` folder, the game looks like a strange PS1 build that was never seen before. It is unused and so far it is not bootable. 
+This is so far the most intriguing version of the game. Found in every release of the Castlevania Dracula X Chronicles in the `PSP_GAME/ps/hdbin` folder, the game looks like a strange PS1 build that was never seen before. It is unused and so far it is not bootable.
