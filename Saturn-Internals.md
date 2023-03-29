@@ -1,0 +1,23 @@
+### Memory mapping (Richter)
+
+| Address    | End addr.  | Memory Area   | File name          | Description
+|------------|------------|---------------|--------------------|----------------------
+| `00232000` |            | Low Work Ram  | `RICHTER.CHR`      | Richter sprite graphics
+| `00604080` |            | High Work Ram | `0.BIN`            | Entry point, Sega libraries
+| `00660000` |            | High Work Ram | `GAME.PRG`         | Probably the equivalent of DRA.BIN
+| `006A5000` |            | High Work Ram | `RICHTER.PRG`      | Richter code overlay
+| `006DC000` |            | High Work Ram | `STAGE_XX.PRG`     | Stage code overlay
+| `05C1D980` |            | VDP1 Ram      | `RIC_W.CHR`        | Richter sprite graphics
+| `05C2F820` |            | VDP1 Ram      | `STAGE_XX.CHR`     | Stage sprite graphics
+
+### Memory mapping (Maria)
+
+| Address    | End addr.  | Memory Area   | File name          | Description
+|------------|------------|---------------|--------------------|----------------------
+| `00232000` |            | Low Work Ram  | `MARIA.CHR`        | Maria sprite graphics
+| `00604080` |            | High Work Ram | `0.BIN`            | Entry point, Sega libraries
+| `00660000` |            | High Work Ram | `GAME.PRG`         | Probably the equivalent of DRA.BIN
+| `006A5000` |            | High Work Ram | `MARIA.PRG`        | Maria code overlay
+| `006DC000` |            | High Work Ram | `STAGE_XX.PRG`     | Stage code overlay
+| `05C1D980` |            | VDP1 Ram      | `MAR_W.CHR`        | Maria sprite graphics
+| `05C2EB40` |            | VDP1 Ram      | `STAGE_XX.CHR`     | Stage sprite graphics
