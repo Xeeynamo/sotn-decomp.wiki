@@ -37,4 +37,4 @@ It is confirmed to use the [Sega Saturn Development Tool Kit](https://archive.or
 
 ## hd
 
-This is so far the most intriguing version of the game. Found in every release of the Castlevania Dracula X Chronicles in the `PSP_GAME/ps/hdbin` folder, the game looks like a strange PS1 build that was never seen before. It is unused and so far it is not bootable.
+This is so far the most intriguing version of the game. Found in every release of the Castlevania Dracula X Chronicles in the `PSP_GAME/USRDIR/res/ps/hdbin` folder, the game looks like a strange PS1 build that was never seen before. It is unused and so far it is not bootable.
