@@ -48,66 +48,66 @@ Contains all the unique logic to handle map specific events, cut-scenes, enemy A
 
 The following is a list of the many stage overlays found in the binary of the game:
 
-| Overlay | Description |
-| ------- | ----------- |
-| ARE | - |
-| BO0 | - |
-| BO1 | - |
-| BO2 | - |
-| BO3 | - |
-| BO4 | - |
-| BO5 | - |
-| BO6 | - |
-| BO7 | - |
-| CAT | - |
-| CEN | - |
-| CHI | - |
-| DAI | - |
-| DRE | - |
-| LIB | Long Library |
-| MAD | - |
-| MAR | - |
-| NO0 | - |
-| NO1 | - |
-| NO2 | - |
-| NO3 | - |
-| NO4 | - |
-| NP3 | - |
-| NZ0 | Alchemy Laboratory |
-| NZ1 | - |
-| RARE | - |
-| RBO0 | - |
-| RBO1 | - |
-| RBO2 | - |
-| RBO3 | - |
-| RBO4 | - |
-| RBO5 | - |
-| RBO6 | - |
-| RBO7 | - |
-| RBO8 | - |
-| RCAT | - |
-| RCEN | - |
-| RCHI | - |
-| RDAI | - |
-| RLIB | - |
-| RNO0 | - |
-| RNO1 | - |
-| RNO2 | - |
-| RNO3 | - |
-| RNO4 | - |
-| RNZ0 | - |
-| RNZ1 | - |
-| RTOP | - |
-| RWRP | - |
-| SEL | - |
-| ST0 | - |
-| TE1 | - |
-| TE2 | - |
-| TE3 | - |
-| TE4 | - |
-| TE5 | - |
-| TOP | - |
-| WRP | - |
+| Overlay | Extracted? | Description |
+| ------- | ---------- | ----------- |
+| ARE | - | - |
+| BO0 | - | - |
+| BO1 | - | - |
+| BO2 | - | - |
+| BO3 | - | - |
+| BO4 | - | - |
+| BO5 | - | - |
+| BO6 | - | - |
+| BO7 | - | - |
+| CAT | - | - |
+| CEN | Yes | - |
+| CHI | - | - |
+| DAI | - | - |
+| DRE | Yes | - |
+| LIB | - | Long Library |
+| MAD | Yes | - |
+| MAR | - | - |
+| NO0 | - | - |
+| NO1 | - | - |
+| NO2 | - | - |
+| NO3 | Yes | - |
+| NO4 | - | - |
+| NP3 | Yes | - |
+| NZ0 | Yes | Alchemy Laboratory |
+| NZ1 | - | - |
+| RARE | - | - |
+| RBO0 | - | - |
+| RBO1 | - | - |
+| RBO2 | - | - |
+| RBO3 | - | - |
+| RBO4 | - | - |
+| RBO5 | - | - |
+| RBO6 | - | - |
+| RBO7 | - | - |
+| RBO8 | - | - |
+| RCAT | - | - |
+| RCEN | - | - |
+| RCHI | - | - |
+| RDAI | - | - |
+| RLIB | - | - |
+| RNO0 | - | - |
+| RNO1 | - | - |
+| RNO2 | - | - |
+| RNO3 | - | - |
+| RNO4 | - | - |
+| RNZ0 | - | - |
+| RNZ1 | - | - |
+| RTOP | - | - |
+| RWRP | Yes | - |
+| SEL | Yes | - |
+| ST0 | Yes | - |
+| TE1 | - | - |
+| TE2 | - | - |
+| TE3 | - | - |
+| TE4 | - | - |
+| TE5 | - | - |
+| TOP | - | - |
+| WRP | Yes | - |
 
 Please note, at the time of writing, not all stage overlays are extracted and available for decompilation. This was a deliberate decision made in an effort to keep the scope of the project manageable during the beginning phase. As the project progresses, more overlays will likely be extracted and made available for decompilation.
 
