@@ -1,21 +1,21 @@
 The game was published multiple times into multiple platforms across the past decades. The following table lists the main versions and revisions released so far:
 
-| ID      | Console | Build date | Notes
-|---------|---------|------------|-------
-| jp10    | PS1     | 1997-02-20 |
-| jp11    | PS1     | 1997-03-06 | same psx.exe as jp10
-| usproto | PS1     | 1997-06-17 | same psx.exe as jp10
-| us      | PS1     | 1997-09-01 |
-| eu      | PS1     | 1997-09-30 |
-| hk      | PS1     | 1997-11-30 | same psx.exe as jp10
-| jp12    | PS1     | 1998-01-23 | same psx.exe as jp10
-| saturn  | Saturn  | 1998-04-27 |
-| hd      | PS1     | 2006-10-22 | build found in the PSP game
-| xblajp  | PS1     | 2007-06-01 | build found inside \DATA\fonts\fonts.zip in XBLA (J) game
-| pspko   | PSP     | 2007-09-07 |
-| pspus   | PSP     | 2007-09-10 |
-| pspjp   | PSP     | 2007-09-14 |
-| pspeu   | PSP     | 2007-11-21 |
+| ID           | Console | Build date | Notes
+|--------------|---------|------------|-------
+| jp10         | PS1     | 1997-02-20 |
+| jp11         | PS1     | 1997-03-06 | same psx.exe as jp10
+| usproto      | PS1     | 1997-06-17 | same psx.exe as jp10
+| us           | PS1     | 1997-09-01 |
+| eu           | PS1     | 1997-09-30 |
+| hk           | PS1     | 1997-11-30 | same psx.exe as jp10
+| jp12         | PS1     | 1998-01-23 | same psx.exe as jp10
+| saturn       | Saturn  | 1998-04-27 |
+| hd           | PS1     | 2006-10-22 | build found in the PSP game
+| xblajpfonts  | PS1     | 2007-06-01 | build found inside \DATA\fonts\fonts.zip in XBLA (J) game
+| pspko        | PSP     | 2007-09-07 |
+| pspus        | PSP     | 2007-09-10 |
+| pspjp        | PSP     | 2007-09-14 |
+| pspeu        | PSP     | 2007-11-21 |
 
 
 The build date is calculated by taking the eldest timestamp from the list of files of a given release. The Xbox Live version is virtually identical to the `us` variant, while the ports in Castlevania Requiem, the iOS and Android are emulating the `pspus` version.
