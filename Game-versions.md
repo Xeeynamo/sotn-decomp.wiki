@@ -19,7 +19,7 @@ The game was published multiple times into multiple platforms across the past de
 
 The build date is calculated by taking the eldest timestamp from the list of files of a given release. The Xbox Live version is virtually identical to the `us` variant, while the ports in Castlevania Requiem, the iOS and Android are emulating the `pspus` version.
 
-According to [The Cutting Room Floor](https://tcrf.net/Castlevania:_Symphony_of_the_Night_(PlayStation)#Revisional_Differences) the 3 Japanese version  releases can be identified by the edit date of the SLPM_860.23 file of the disk.
+According to [The Cutting Room Floor](https://tcrf.net/Castlevania:_Symphony_of_the_Night_(PlayStation)#Revisional_Differences) the 3 PS1 Japanese version releases can be identified by the edit date of the SLPM_860.23 file of the disk.
 
 | ID           | SLPM_860.23 Date |
 |--------------|------------------|
