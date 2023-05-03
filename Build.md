@@ -10,7 +10,7 @@ sudo apt-get install -y $(cat tools/requirements-debian.txt)
 make update-dependencies
 ```
 
-Dump your US copy of the game as BIN/CUE, put it inside `sotn-decomp/disks/us` and run the following:
+Dump your US copy of the game as BIN/CUE, put it inside `sotn-decomp/disks/` and run the following:
 
 ```
 mv disks/*.cue disks/sotn.us.cue
