@@ -34,6 +34,16 @@ alias differ="python3 ./tools/asm-differ/diff.py -mow3 --overlay"
 1. Try refactoring and perform clean-ups while ensuring your C function still matches the original assembly code.
 1. Create a commit on your fork and make a PR!
 
+## Decompiling with decomp.me
+These steps involve the website https://decomp.me/ which gives an easy user interface for decompiling.
+1. Figure out the file that contains your function and run `SOURCE=path/to/my/function.c make context`
+1. Click "Start Decompiling" on decomp.me
+1. Select "PlayStation"
+1. The compiler should be PSY-Q 3.5 and the preset should be Castlevania.
+1. Paste ctx.c into the "Context" pane.
+1. Paste the assembly for your function into the "Target assembly" pane.
+1. Click "Create scratch".
+
 ## NON_MATCHING and NON_EQUIVALENT
 
 TODO
