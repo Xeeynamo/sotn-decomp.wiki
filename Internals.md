@@ -121,7 +121,11 @@ The game has three ways to load the game files.
 
 ### LBA system
 
-The main way of loading any game file. In order to greatly improve loading times, the files `DRA.BIN` and `ST/SEL/SEL.BIN` host an LBA table, which contains the disk sector number and file length for all the game files. By doing so the game engine knows beforehand where files are located in the disk, so the disk head will need to move just once per file. This also mean it is not possible to rebuild the disk image with a different file order or different file size without also updating the LBA table.
+This is the main way the game loads files. To greatly improve loading times, files are accessed by directly specifying to the CD-ROM system the absolute position of the file to load in the disk. This saves time as the disk head would not need to fetch the file location and size from the main table searching by the name. The location is a 32-bit integer that represents the sector index of where the file is physically located on the disk. The size of a sector is physically 2352 bytes long, but only 2048 of them are used to store the actual game data (aside from the XA tracks and the STR videos).
+
+There are mainly two tables in `DRA.BIN` that stores all the game data. One is at `800A3C40` which stores every [stage](#stages) offsets and size. The other table is at [`800ACC74`](https://docs.google.com/spreadsheets/d/1_8JTISfGOXx7UbrdKXnSUYaHAxbLdejoOVJ4svcEU4I/edit?usp=sharing) and it is used to load specific files in different part of the memory based on their type. The stage `ST/SEL/SEL.BIN` contains a duplicate table of `800A3C40`, probably to have some kind of stage select built in.
+
+As the location of the files is hard-coded, their position has to be known before building the actual game. It is believed the PSY-Q SDK has tools to offer this specific functionality. In alternative the tool [sotn-disk](https://github.com/Xeeynamo/sotn-decomp/tree/master/tools/sotn-disk) can be used to patch those binaries after the image is being built.
 
 ### PSY-Q open
 
