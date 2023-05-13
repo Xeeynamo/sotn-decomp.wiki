@@ -74,6 +74,6 @@ Due to how the game is structured, a lot of duplicate code can be found across t
 * List of resource for sotn <https://github.com/TalicZealot/SotN-Utilities> (speedrun oriented, but still very useful).
 * PS1’s CPU R3000 instruction [manual](https://cgi.cse.unsw.edu.au/~cs3231/doc/R3000.pdf) and [cheat sheet](https://vhouten.home.xs4all.nl/mipsel/r3000-isa.html)
 * [SOTN map viewer written in C](https://github.com/KernelEquinox/SotN-Editor)
-* [PCSX emulator with debugger](https://www.romhacking.net/utilities/267/)
+* [PCSX emulator with debugger](https://github.com/grumpycoders/pcsx-redux/)
 * [NO$PSX emulator with debugger](https://problemkaputt.de/psx.htm)
 * Beginner friendly MIPS video lectures [1](https://www.youtube.com/watch?v=PlavjNH_RRU&list=PLylNWPMX1lPlmEeeMdbEFQo20eHAJL8hx), [2](https://www.youtube.com/watch?v=qzSdglU0SBc&list=PLylNWPMX1lPnipZzKdCWRj2-un5xvLLdK)
