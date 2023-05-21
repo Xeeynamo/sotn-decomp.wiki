@@ -2,6 +2,7 @@
 
 | Saturn Func     | PSX Func      | Scratch                                    | Matched? | Note                 |
 | -----------     | -----------   | ------------------------------------------ |----------|----------------------|
+| data_00000000   | g_ServantDesc | https://decomp.me/scratch/Eex58            | Y        |                      |
 | func_00000294   | func_801713C8 |    https://decomp.me/scratch/FeLXE         |          |                      |
 | func_000021b8   | func_80173E78 |    https://decomp.me/scratch/kMCmY         |    Y     |                      |
 | func_00002224   | func_80173F30 | https://decomp.me/scratch/ccc2s            |          | Should be equivalent |
