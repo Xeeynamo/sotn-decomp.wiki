@@ -1,3 +1,11 @@
+# GAME.PRG
+
+| Saturn Func     | PSX Func       | Scratch                                    | Matched? | Note                 |
+| -----------     | -----------    | ------------------------------------------ |----------|----------------------|
+| f_000152f4      | Random         |   https://decomp.me/scratch/F5nPH          |          |                      |
+| f_000157b4      | CheckCollision | https://decomp.me/scratch/GZerS            |          |                      |
+
+
 # T_BAT.PRG
 
 | Saturn Func     | PSX Func      | Scratch                                    | Matched? | Note                 |
