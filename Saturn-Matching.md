@@ -4,6 +4,7 @@
 | -----------     | -----------    | ------------------------------------------ |----------|----------------------|
 | f_0000921C      | func_800FD4C0  | https://decomp.me/scratch/1CORM            |          |                      |
 | f_000092C0      | func_800FD5BC  | https://decomp.me/scratch/DFpq8            |          | Probably matching    |
+| f_00009328      | func_800FD664  | https://decomp.me/scratch/WEMRF            |          |                      |
 | f_000152f4      | Random         |   https://decomp.me/scratch/F5nPH          |          |                      |
 | f_000157b4      | CheckCollision | https://decomp.me/scratch/GZerS            |          |                      |
 
