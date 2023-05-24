@@ -6,6 +6,8 @@
 | STAGE_0X.PRG | Entrance (1st visit)    |
 | STAGE_01.PRG | Entrance (2nd visit)    |
 | STAGE_02.PRG | Alchemy Laboratory      |
+| STAGE_03.PRG | Marble Gallery          |
+| STAGE_04.PRG | Outer Wall              |
 | STAGE_15.PRG | Underground Garden      |
 | BOSS_02.PRG  | Slogra & Gaibon         |
 
