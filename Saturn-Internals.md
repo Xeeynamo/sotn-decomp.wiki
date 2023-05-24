@@ -2,6 +2,7 @@
 
 | Address    | End addr.  | Memory Area   | File name          | Description
 |------------|------------|---------------|--------------------|----------------------
+| `06066000` |            | High Work Ram | `GAME.PRG`         | Similar to DRA.BIN
 | `060CF000` |            | High Work Ram | `T_BAT.PRG` etc.   | Familiar code overlay
 
 ### Memory mapping (Richter)
