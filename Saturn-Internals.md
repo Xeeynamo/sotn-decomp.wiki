@@ -1,3 +1,9 @@
+### Memory mapping (Alucard)
+
+| Address    | End addr.  | Memory Area   | File name          | Description
+|------------|------------|---------------|--------------------|----------------------
+| `060CF000` |            | High Work Ram | `T_BAT.PRG` etc.   | Familiar code overlay
+
 ### Memory mapping (Richter)
 
 | Address    | End addr.  | Memory Area   | File name          | Description
