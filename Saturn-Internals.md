@@ -7,6 +7,7 @@
 | STAGE_01.PRG | Entrance (2nd visit)    |
 | STAGE_02.PRG | Alchemy Laboratory      |
 | STAGE_15.PRG | Underground Garden      |
+| BOSS_02.PRG  | Slogra & Gaibon         |
 
 ### Memory mapping (Alucard)
 
