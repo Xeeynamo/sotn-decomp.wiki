@@ -1,8 +1,12 @@
 ### Stage Overlays
 
-| File Name    | Stage              |
-|--------------|--------------------|
-| STAGE_15.PRG | Underground Garden |
+| File Name    | Stage                   |
+|--------------|-------------------------|
+| STAGE_00.PRG | Final Stage: Bloodlines |
+| STAGE_0X.PRG | Entrance (1st visit)    |
+| STAGE_01.PRG | Entrance (2nd visit)    |
+| STAGE_02.PRG | Alchemy Laboratory      |
+| STAGE_15.PRG | Underground Garden      |
 
 ### Memory mapping (Alucard)
 
