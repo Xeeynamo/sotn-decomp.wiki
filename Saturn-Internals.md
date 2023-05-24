@@ -9,6 +9,7 @@
 | STAGE_03.PRG | Marble Gallery          |
 | STAGE_04.PRG | Outer Wall              |
 | STAGE_15.PRG | Underground Garden      |
+| STAGE_16.PRG | Cursed Prison           |
 | BOSS_02.PRG  | Slogra & Gaibon         |
 
 ### Memory mapping (Alucard)
