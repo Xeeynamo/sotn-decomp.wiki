@@ -1,3 +1,9 @@
+### Stage Overlays
+
+| File Name    | Stage              |
+|--------------|--------------------|
+| STAGE_15.PRG | Underground Garden |
+
 ### Memory mapping (Alucard)
 
 | Address    | End addr.  | Memory Area   | File name          | Description
