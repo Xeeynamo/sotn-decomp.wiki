@@ -1,7 +1,7 @@
 # 0.BIN
 | Saturn Func     | PSX Func       | Scratch                                    | Matched? | Note                 |
 | -----------     | -----------    | ------------------------------------------ |----------|----------------------|
-| f_0000ae08      | ratan2         |                                            |          |                      |
+| f_0000ae08      | ratan2         | https://decomp.me/scratch/889Ky     |      |                      |
 
 
 # GAME.PRG
