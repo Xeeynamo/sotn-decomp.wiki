@@ -5,7 +5,9 @@ https://github.com/gcc-mirror/gcc/commit/20fef67b3a838159549878ac4436e748d4f446d
 ```
     o Unrecognized insn produced when "#pragma interrupt" used
       (gcc/10230) (gcc/config/sh/sh.c)
+```
 
+```
 commit 20fef67b3a838159549878ac4436e748d4f446dc
 Author: Jim Wilson <wilson@gcc.gnu.org>
 Date:   Mon Jul 8 15:33:09 1996 -0700
@@ -24,7 +26,8 @@ https://github.com/gcc-mirror/gcc/commit/4787bce0e940cb9b732878dbe7784e475ddab15
 ```
     o GCC misses relaxation opportunity.
       (gcc/10079) (gcc/config/sh/sh.c)
-
+```
+```
 commit 4787bce0e940cb9b732878dbe7784e475ddab158
 Author: Jim Wilson <wilson@gcc.gnu.org>
 Date:   Fri Oct 4 12:56:02 1996 -0700
