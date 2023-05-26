@@ -1,3 +1,9 @@
+# 0.BIN
+| Saturn Func     | PSX Func       | Scratch                                    | Matched? | Note                 |
+| -----------     | -----------    | ------------------------------------------ |----------|----------------------|
+| f_0000ae08      | ratan2         |                                            |          |                      |
+
+
 # GAME.PRG
 
 | Saturn Func     | PSX Func       | Scratch                                    | Matched? | Note                 |
