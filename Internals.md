@@ -156,33 +156,35 @@ TODO: anim set, anim frame, clut index, tpage.
 
 ![image](https://github.com/Xeeynamo/sotn-decomp/assets/6128729/bde88973-86d7-4590-9952-08d092b561ce)
 
-For the sake of simplicity, this write-up is focused on how the VRAM is managed while in a stage. We can break down the VRAM by splitting the image above into four quadrants of 512x256 each.
+This write-up focuses on how the Video RAM (VRAM) is managed by a stage. The VRAM can be divided into four quadrants, each measuring 512x256 pixels.
 
-Any of the graphics can be transferred from the main memory into the VRAM with a DMA operation via the PSY-Q SDK function `LoadImage(RECT*, u_long*)`. The first parameter `RECT` indicates the location where the graphics is destined to go to.. The second parameter `u_long*` is a pointer to the main memory where the graphics will be loaded from. It might sounds confusing, but the coordinates and size refers to a 16-bit image. So to load a 256x256 4bpp texture the `RECT` values must be `w=64` and `h=256`.
+When working with graphics that have a 4 bits per pixel (4bpp) format, a Color Look-Up Table (CLUT) is utilized. In the following examples, a grey CLUT will be used as a reference.
+
+To transfer graphics from the main memory to the VRAM, a DMA operation is performed using the PSY-Q SDK function `LoadImage(RECT*, u_long*)`.  The first parameter  `RECT` specifies the location in the VRAM where the graphics will be placed. The second parameter `u_long*` is a pointer to the main memory location from which the graphics will be loaded. It is important to note that the coordinates and size mentioned in the `RECT` parameter are based on a 16-bit image. For example, to load a 256x256 4bpp texture, the `RECT` values will be set as `w=64` and `h=256`.
 
 #### Rendering targets
 
-The quadrant on the upper-left is a double-buffer used as a render target to create the final picture. Having a double-buffer is important to avoid tearing. While one buffer is used to pass its content to the video output, the other buffer can start to get populated to prepare the next frame. The game also has two buffer descriptors `GpuBuffer g_GpuBuffers[2]` where the variable `g_CurrentBuffer` holds the current buffer that will be used to render the scene. When the frame is ready to be rendered on screen, `g_CurrentBuffer = g_CurrentBuffer->next;` is called to flip the buffer to render to the one that the game will render to. When rendering stages, each buffer is a 256x240 target one next to the other. Those buffers are stored in the RGBA5551 format, where each pixel is a 16-bit value.
+The upper-left quadrant of the VRAM serves as a double buffer and acts as the render target for creating the final picture. Utilizing a double buffer is crucial to prevent tearing artifacts in the displayed image. While one buffer is used to transfer its content to the video output, the other buffer can be populated to prepare for the next frame. The game employs two buffer descriptors, namely `GpuBuffer g_GpuBuffers[2]` and the variable `g_CurrentBuffer` to keep track of the currently active buffer for rendering the scene. When the frame is ready to be displayed on the screen, `g_CurrentBuffer = g_CurrentBuffer->next` is called to flip the buffers, ensuring that the rendering occurs on the appropriate buffer. During the rendering of stages, each buffer is represented as two 256x240 targets one next to the other. These buffers are stored in the RGBA5551 format, where each pixel is represented by a 16-bit value.
 
-To achieve effects like the photo burning right at the end of the prologue, the game creates a copy of one of the buffers and uses it as a texture. This is a common technique used by many PlayStation 1 games and onward.
+To achieve effects like the photo burning at the end of the prologue, the game creates a duplicate copy of one of the buffers and uses it as a texture. This technique is commonly used in PlayStation 1 games and subsequent game platforms.
 
 #### Stage graphics
 
 ![image](https://github.com/Xeeynamo/sotn-decomp/assets/6128729/2f57d40a-49fa-45e4-a78f-c1d7d0f0369e)
 
-The second quadrant at the upper-right is where the stage graphics is stored into. This is generally used to display everything that is strictly specific for a given stage, including the tileset and entities used as a decoration (e.g. the trees that moves in parallax right outside the castle or the clock tower in the prologue). The stage graphics is loaded from `ST/{stage}/F_{stage}.BIN` and it is always a 256KB file of 32 images of 128x128 with 4bpp format. Typically the graphics at the far left is used for the tile map and the one at the far right is for the entities.
+The second quadrant in the upper-right corner of the VRAM is dedicated to storing stage graphics. It specifically contains everything related to a given stage, including the tileset and decorative entities (e.g. the moving trees in parallax outside the castle or the clock tower in the prologue). Stage graphics are loaded from `ST/{stage}/F_{stage}.BIN` which is always a 256KB file consisting of 32 images of 128x128 pixels and a 4bpp format. Typically the graphics at the far left is used for the tile map and the one at the far right is for the entities.
 
-The first few 256x256 tpages of the stage graphics are actually 256x240 of actual tileset and the bottom 16x256 is a palette collection in the RGBA5551 format. All the stage graphics exclusively use the CLUT at that location to render the tile map. This is why often in a tileset the last row contains either odd-looking graphics or just a black bar.
+The first few 256x256 tpages of the stage graphics are 256x240 of the actual tiles and the bottom 16x256 is utilised as a palette collection in the RGBA5551 format. All the stage graphics exclusively use the CLUT at that location to render the tile map. As a result the last row of the tileset is reserved for the palette, often resulting to either uncomprehensive graphics or left blank.
 
-Tiles are referenced by index where every tile is 16x16 of size. The tile `0` is always empty and it is never drawn on screen. The tile `1` is located at `(16, 0)` in the image above. While the tile `15` is is at `(240, 0)`, the tile `16` is found at `(0, 16)`. The tile map is crafted in such a way where the tiles `240` to `255` are never used as they contains the CLUT for the stage. Typically after the tile `239` the next tile will be `256` found at `(256, 0)`. 
+The tiles within the tileset are referenced by an index, where each tile occupies a space of 16x16 pixels. Tile `0` is always empty and it is never rendered. Tile `1` is located at `(16, 0)` while the tile `15` is is at `(240, 0)`. Following this pattern, tile `16` can be located at `(0, 16)`. It is worth noting that tile maps are crafted in a way where tiles from 240 to 255 are never used, as they contain the CLUT for the stage. Typically, after tile 239, the next tile would be tile 256, positioned at (256, 0).
 
 #### DRA entities
 
 ![image](https://github.com/Xeeynamo/sotn-decomp/assets/6128729/ac8429b4-70d9-4935-8c1e-1ba7c82c93b8)
 
-The fourth quadrant at the bottom-right is owned by the game engine `DRA.BIN`. It is loaded from `BIN/F_GAME.BIN` for Alucard and `BIN/F_GAME2.BIN` for Richter and it stores all the graphics that is shared across the stages and that can be re-used without to load it every time. This is true even if the shared entities code (e.g. the candle or the item prize) is store inside each stage overlay and not in DRA. It is a series of 32 images of 128x128 each with 4bpp format.
+The fourth quadrant at the bottom-right is dedicated to the game engine `DRA.BIN`. It stores the graphics that are shared across stages and can be reused without the need to load them every time. This is true even if the shared entities code (e.g. the candle or the item prize) is store inside each stage overlay and not in DRA. For Alucard, these graphics are loaded from BIN/F_GAME.BIN, while for Richter, they are loaded from BIN/F_GAME2.BIN. This section of VRAM contains a series of 32 images, each with a size of 128x128 pixels and a 4bpp format.
 
-The file where the graphics is loaded from is 264KB of size. The last 8KB is the CLUT and it is loaded at the very bottom of the first quadrant, right below the two [rendering targets](#rendering-targets).
+The file from which these graphics are loaded is 264KB in size. The last 8KB of the file is allocated for the CLUT, which is loaded at the very bottom of the first quadrant, just below the two [rendering targets](#rendering-targets).
 
 #### Dynamic entities
 
