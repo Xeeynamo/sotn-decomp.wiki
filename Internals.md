@@ -136,6 +136,60 @@ The classic way of opening files with the UNIX function `open`. This is only use
 Used during the development. The file path prefix is `sim:` (eg. `sim:c:\bin\f_title1.bin`). The PlayStation 1 offers drivers for the file I/O. Most likely the developers registered the driver `sim` to allow the PlayStation to load overlays on the fly from a physical hard drive to quickly iterate between new builds.
 The `main.exe` initially attempts to load `DRA.BIN` and `DRA.BIO` (formal name of F_MAP.BIN) from the simulator. If it succeeded it sets the flag at `800978AC` to a value different than `0`, effectively indicating the game needs to use the simulator instead of the LBA for all the following files.
 
+## Graphics rendering
+
+This is a write-up to break down how the game renders graphics on screen. In short the game has a [primitive list](#primitive-list) that gets consolidated into a [drawing scene](#drawing-scene) every frame. When graphics contains [sprites](#sprites) or textures the resources are loaded from the [VRAM](#vram).
+
+### Primitive list
+
+TODO
+
+### Drawing scene
+
+TODO
+
+### Sprite banks
+
+TODO: anim set, anim frame, clut index, tpage.
+
+### VRAM
+
+![image](https://github.com/Xeeynamo/sotn-decomp/assets/6128729/bde88973-86d7-4590-9952-08d092b561ce)
+
+For the sake of simplicity, this write-up is focused on how the VRAM is managed while in a stage. We can break down the VRAM by splitting the image above into four quadrants of 512x256 each.
+
+Any of the graphics can be transferred from the main memory into the VRAM with a DMA operation via the PSY-Q SDK function `LoadImage(RECT*, u_long*)`. The first parameter `RECT` indicates the location where the graphics is destined to go to.. The second parameter `u_long*` is a pointer to the main memory where the graphics will be loaded from. It might sounds confusing, but the coordinates and size refers to a 16-bit image. So to load a 256x256 4bpp texture the `RECT` values must be `w=64` and `h=256`.
+
+#### Rendering targets
+
+The quadrant on the upper-left is a double-buffer used as a render target to create the final picture. Having a double-buffer is important to avoid tearing. While one buffer is used to pass its content to the video output, the other buffer can start to get populated to prepare the next frame. The game also has two buffer descriptors `GpuBuffer g_GpuBuffers[2]` where the variable `g_CurrentBuffer` holds the current buffer that will be used to render the scene. When the frame is ready to be rendered on screen, `g_CurrentBuffer = g_CurrentBuffer->next;` is called to flip the buffer to render to the one that the game will render to. When rendering stages, each buffer is a 256x240 target one next to the other. Those buffers are stored in the RGBA5551 format, where each pixel is a 16-bit value.
+
+To achieve effects like the photo burning right at the end of the prologue, the game creates a copy of one of the buffers and uses it as a texture. This is a common technique used by many PlayStation 1 games and onward.
+
+#### Stage graphics
+
+![image](https://github.com/Xeeynamo/sotn-decomp/assets/6128729/2f57d40a-49fa-45e4-a78f-c1d7d0f0369e)
+
+The second quadrant at the upper-right is where the stage graphics is stored into. This is generally used to display everything that is strictly specific for a given stage, including the tileset and entities used as a decoration (e.g. the trees that moves in parallax right outside the castle or the clock tower in the prologue). The stage graphics is loaded from `ST/{stage}/F_{stage}.BIN` and it is always a 256KB file of 32 images of 128x128 with 4bpp format. Typically the graphics at the far left is used for the tile map and the one at the far right is for the entities.
+
+The first few 256x256 tpages of the stage graphics are actually 256x240 of actual tileset and the bottom 16x256 is a palette collection in the RGBA5551 format. All the stage graphics exclusively use the CLUT at that location to render the tile map. This is why often in a tileset the last row contains either odd-looking graphics or just a black bar.
+
+Tiles are referenced by index where every tile is 16x16 of size. The tile `0` is always empty and it is never drawn on screen. The tile `1` is located at `(16, 0)` in the image above. While the tile `15` is is at `(240, 0)`, the tile `16` is found at `(0, 16)`. The tile map is crafted in such a way where the tiles `240` to `255` are never used as they contains the CLUT for the stage. Typically after the tile `239` the next tile will be `256` found at `(256, 0)`. 
+
+#### DRA entities
+
+![image](https://github.com/Xeeynamo/sotn-decomp/assets/6128729/ac8429b4-70d9-4935-8c1e-1ba7c82c93b8)
+
+The fourth quadrant at the bottom-right is owned by the game engine `DRA.BIN`. It is loaded from `BIN/F_GAME.BIN` for Alucard and `BIN/F_GAME2.BIN` for Richter and it stores all the graphics that is shared across the stages and that can be re-used without to load it every time. This is true even if the shared entities code (e.g. the candle or the item prize) is store inside each stage overlay and not in DRA. It is a series of 32 images of 128x128 each with 4bpp format.
+
+The file where the graphics is loaded from is 264KB of size. The last 8KB is the CLUT and it is loaded at the very bottom of the first quadrant, right below the two [rendering targets](#rendering-targets).
+
+#### Dynamic entities
+
+![image](https://github.com/Xeeynamo/sotn-decomp/assets/6128729/09fecde4-2d33-4058-a8dc-388d7a16dafb)
+
+This last section is still work-in-progress. It is currently unknown how the game dynamically loads this graphics and where it comes from. It seems to be dynamically loaded from memory based on the room where the player is into.
+
 ## Beta content
 
 ## ST0
