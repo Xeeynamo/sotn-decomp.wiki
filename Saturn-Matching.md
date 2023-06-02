@@ -23,5 +23,6 @@
 | func_00000294   | func_801713C8 |    https://decomp.me/scratch/FeLXE         |          |                      |
 | func_000021b8   | func_80173E78 |    https://decomp.me/scratch/kMCmY         |    Y     |                      |
 | func_00002224   | func_80173F30 | https://decomp.me/scratch/ccc2s            |          | Should be equivalent |
+| func_060D11DC   | func_80173EB0 | https://decomp.me/scratch/z4bWL            |          |                      |
 | func_0000225C   | func_80173F74 | https://decomp.me/scratch/ha1kO            |          |                      |
 | func_000022AC   | func_80173FE8 | https://decomp.me/scratch/vOfP4            |    Y     |                      |
