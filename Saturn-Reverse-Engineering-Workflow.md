@@ -110,7 +110,7 @@ We can use breakpoints to find functions as well. For example let's say we want 
 
 Press Alt-D to go to the main debugger screen.
 
-<img width="1018" alt="image" src="https://github.com/Xeeynamo/sotn-decomp/assets/122322823/0f727e89-b69c-43ac-a255-dc7550882417">
+<img width="509" alt="image" src="https://github.com/Xeeynamo/sotn-decomp/assets/122322823/0f727e89-b69c-43ac-a255-dc7550882417">
 
 Sort the extracted asm by size, since we know it's probably going to be one of the larger functions in STAGE_02
 
