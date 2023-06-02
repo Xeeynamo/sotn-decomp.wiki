@@ -33,4 +33,4 @@
 
 | Saturn Func     | PSX Func           | Scratch                                    | Matched? | Note                 |
 | -----------     | -----------        | ------------------------------------------ |----------|----------------------|
-| func_060EAFAC   | EntityBloodyZombie | https://decomp.me/scratch/ZvlTe            | Y        |                      |
+| func_060EAFAC   | EntityBloodyZombie | https://decomp.me/scratch/ZvlTe            |          |                      |
