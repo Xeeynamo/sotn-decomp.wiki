@@ -27,3 +27,10 @@
 | func_060D125C   | func_80173F74 | https://decomp.me/scratch/nVmi2            |          |                      |
 | func_0000225C   | func_80173F74 | https://decomp.me/scratch/ha1kO            |          |                      |
 | func_000022AC   | func_80173FE8 | https://decomp.me/scratch/vOfP4            |    Y     |                      |
+
+# STAGE_02.PRG (Alchemy Lab)
+
+
+| Saturn Func     | PSX Func           | Scratch                                    | Matched? | Note                 |
+| -----------     | -----------        | ------------------------------------------ |----------|----------------------|
+| func_060EAFAC   | EntityBloodyZombie | https://decomp.me/scratch/ZvlTe            | Y        |                      |
