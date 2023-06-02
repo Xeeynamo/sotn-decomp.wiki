@@ -16,9 +16,9 @@
 
 | Address    | End addr.  | Memory Area   | File name          | Description
 |------------|------------|---------------|--------------------|----------------------
-| `06004080` |            | High Work Ram | `0.BIN`            | Similar to SLUS_000.67 (libraries)
-| `06066000` |            | High Work Ram | `GAME.PRG`         | Similar to DRA.BIN
-| `060CF000` |            | High Work Ram | `T_BAT.PRG` etc.   | Familiar code overlay
+| `06004080` |`~060505df` | High Work Ram | `0.BIN`            | A mix of SEGA libraries and some DRA.BIN
+| `06066000` |`~0608008b` | High Work Ram | `GAME.PRG`         | Similar to DRA.BIN
+| `060CF000` |`~060d5fff` | High Work Ram | `T_BAT.PRG` etc.   | Familiar code overlay
 
 ### Memory mapping (Richter)
 
