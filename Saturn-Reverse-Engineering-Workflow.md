@@ -128,3 +128,21 @@ Ignore the `d` files since those are data. Go to the function address by pressin
 <img width="509" alt="image" src="https://github.com/Xeeynamo/sotn-decomp/assets/122322823/ccd21dba-7086-4ab1-b686-577aeaea50d6">
 
 Press space to toggle a breakpoint. If the game stops, we hit a breakpoint. Untoggle the breakpoint by pressing space. Then press R to start the game. Press Alt-D to exit the debugger, then kill the enemy. Re-enter the debugger and toggle the breakpoint again. If you don't hit a breakpoint, there's a strong possibility you found the right function. Load it up in Ghidra and inspect it for similarities with the PSX code.
+
+We can also get extra assurance by NOPing out the function. We'll use the following sequence, which is just equivalent to `void func() {}`.
+
+```
+glabel null_func
+/* 0x2FE6 */ mov.l r14, @-r15
+/* 0x6EF3 */ mov r15, r14
+/* 0x6EF6 */ mov.l @r15+, r14
+/* 0x000B */ rts
+/* 0x0009 */ nop
+```
+
+Go to High Work Ram, press G to go to 0xEAFAC. Then press insert and enter `2fe66ef36ef6000b0009`. 
+
+<img width="509" alt="image" src="https://github.com/Xeeynamo/sotn-decomp/assets/122322823/67ed65b1-9206-4813-a007-d22a7680a151">
+
+
+Now, none the Bloody Zombies spawn, confirming we have the right function.
