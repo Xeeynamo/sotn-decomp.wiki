@@ -19,6 +19,7 @@
 |------------|------------|---------------|--------------------|----------------------
 | `06004080` |`~060505df` | High Work Ram | `0.BIN`            | A mix of SEGA libraries and some DRA.BIN
 | `06066000` |`~0608008b` | High Work Ram | `GAME.PRG`         | Similar to DRA.BIN
+| `060A5000` |            | High Work Ram | `ALUCARD.PRG`      | Alucard code overlay
 | `060CF000` |`~060d5fff` | High Work Ram | `T_BAT.PRG` etc.   | Familiar code overlay
 
 ### Memory mapping (Richter)
