@@ -1,3 +1,25 @@
+## Setup
+
+```
+Copy NITM cue/bin into disks and name it sotn.saturn.cue / sotn.saturn.bin
+apt-get install -y $(cat tools/requirements-debian.txt)
+pip3 install -r tools/requirements-python.txt 
+
+sudo apt-get install -y -o APT::Immediate-Configure=false \
+    dos2unix software-properties-common && \
+    sudo add-apt-repository -y ppa:dosemu2/ppa && \
+    sudo apt-get update && \
+    sudo apt-get install -y dosemu2; 
+
+curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh
+source "$HOME/.cargo/env"
+
+make -j build_saturn_toolchain_native
+make extract_saturn
+make build_saturn_native
+make check_saturn_native
+```
+
 ## Identifying Overlays
 ### If you already know the address
 If you already know where the overlay is loaded, the process is easier. For example let's do a stage overlay. We know that stages are loaded at `0x060DC000`. This is a an address in High Work Ram. To get the address within High Work Ram, subtract `0x06000000`. So we want to look at `0x000DC000` in Mednafen's debugger.
