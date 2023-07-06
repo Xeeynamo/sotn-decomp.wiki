@@ -1,23 +1,41 @@
 ## Set-up
 
-This assumes you have Ubuntu, Debian or WSL in Windows:
+These instructions assume Ubuntu 22.04 LTS, which is what we are testing against in our CI.
 
 ```
+apt-get update
+
+# install git and clone the repo
+apt-get install -y git
 git clone https://github.com/Xeeynamo/sotn-decomp.git
 cd sotn-decomp
-sudo apt-get update
-sudo apt-get install -y $(cat tools/requirements-debian.txt)
+
+# update submodules
+git submodule update --init --recursive
+
+# install debian packages
+apt-get install -y $(cat tools/requirements-debian.txt)
+
+# install rust and add to environment
+curl https://sh.rustup.rs -sSf | bash -s -- -y
+echo 'source $HOME/.cargo/env' >> $HOME/.bashrc
+
 make update-dependencies
 ```
 
-Dump your US copy of the game as BIN/CUE, put it inside `sotn-decomp/disks/` and run the following:
+Dump your US copy of the game as BIN/CUE, put the files inside `sotn-decomp/disks/` name the cue file sotn.us.cue. Then continue with extraction, building and verifying it:
 
 ```
-mv disks/*.cue disks/sotn.us.cue
+# install python packages
+pip3 install -r tools/requirements-python.txt
+
+# extract disk, build and check
 make extract_disk
+make extract -j && make build -j
+make check
 ```
 
-## Build
+## Building
 
 1. Run `make extract` to extract the game assets and the assembly code yet to decompile.
 1. Run `make all` to compile the binaries in the `build/` directory.
