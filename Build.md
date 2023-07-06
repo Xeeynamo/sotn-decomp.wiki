@@ -19,6 +19,7 @@ apt-get install -y $(cat tools/requirements-debian.txt)
 # install rust and add to environment
 curl https://sh.rustup.rs -sSf | bash -s -- -y
 echo 'source $HOME/.cargo/env' >> $HOME/.bashrc
+source $HOME/.cargo/env
 
 make update-dependencies
 ```
