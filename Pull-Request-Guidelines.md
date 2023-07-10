@@ -13,6 +13,10 @@ A PR should ideally accomplish one thing. Good examples are:
 
 A PR that does all of those things is much harder to review.
 
+This does not prohibit combining certain things that make logical sense. For example:
+
+Decompiling a function and renaming it can be in a single PR.
+
 ### Follow the naming and style guidelines
 
 See https://github.com/Xeeynamo/sotn-decomp/blob/master/docs/NAMING.md and https://github.com/Xeeynamo/sotn-decomp/blob/master/docs/STYLE.md
