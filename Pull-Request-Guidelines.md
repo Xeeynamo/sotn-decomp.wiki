@@ -12,3 +12,7 @@ A PR should ideally accomplish one thing. Good examples are:
 * Rearranging code
 
 A PR that does all of those things is much harder to review.
+
+### Follow the naming and style guidelines
+
+See https://github.com/Xeeynamo/sotn-decomp/blob/master/docs/NAMING.md and https://github.com/Xeeynamo/sotn-decomp/blob/master/docs/STYLE.md
