@@ -21,3 +21,7 @@ This does not prohibit combining certain things that make logical sense. For exa
 ### Follow the naming and style guidelines
 
 See https://github.com/Xeeynamo/sotn-decomp/blob/master/docs/NAMING.md and https://github.com/Xeeynamo/sotn-decomp/blob/master/docs/STYLE.md
+
+### Continuous Integration Checks
+
+All CI checks should be passing. This means a matching build for all versions and correct code formatting. See the build page for more information on checking this locally. https://github.com/Xeeynamo/sotn-decomp/wiki/Build
