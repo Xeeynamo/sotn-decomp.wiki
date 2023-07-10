@@ -15,7 +15,7 @@ A PR that does all of those things is much harder to review.
 
 This does not prohibit combining certain things that make logical sense. For example:
 
-Decompiling a function and renaming it can be in a single PR.
+Decompiling a function and renaming it can be in a single PR. However, if the renaming touches a lot of files it probably makes more sense to split it.
 
 ### Follow the naming and style guidelines
 
