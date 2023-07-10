@@ -53,6 +53,9 @@ Tile graphics are loaded by func_6008588. NOPing this out shows that the tilemap
 
 <img width="400" alt="image" src="https://github.com/Xeeynamo/sotn-decomp/assets/122322823/b18026f0-df5b-4986-b9cf-00d7e8528c07">
 
+WIP https://decomp.me/scratch/TXaHJ
+
+
 Part of the Richter sprite graphics are loaded by func_600A490. I think there's two banks loaded to different RAM areas. NOPing this out removes one of the banks.
 
 <img width="400" alt="image" src="https://github.com/Xeeynamo/sotn-decomp/assets/122322823/80f3aff0-0fb0-4f18-aa6c-2a16eb8b6e88">
