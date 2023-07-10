@@ -6,7 +6,8 @@ Once a PR has been reviewed, do not add more commits other than to resolve the c
 
 A PR should ideally accomplish one thing. Good examples are:
 
-* Decompiling a single function
+* Decompiling a single larger function
+* Decompiling multiple smaller functions
 * Renaming a symbol
 * Changing something about the build system
 * Rearranging code
