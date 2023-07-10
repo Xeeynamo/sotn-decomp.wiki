@@ -45,3 +45,33 @@
 | `060DC000` |            | High Work Ram | `STAGE_XX.PRG`     | Stage code overlay
 | `05C1D980` |            | VDP1 Ram      | `MAR_W.CHR`        | Maria sprite graphics
 | `05C2EB40` |            | VDP1 Ram      | `STAGE_XX.CHR`     | Stage sprite graphics
+
+
+## Graphics Info
+
+Tile graphics are loaded by func_6008588. NOPing this out shows that the tilemap is present but the graphics aren't:
+
+<img width="400" alt="image" src="https://github.com/Xeeynamo/sotn-decomp/assets/122322823/b18026f0-df5b-4986-b9cf-00d7e8528c07">
+
+Part of the Richter sprite graphics are loaded by func_600A490. I think there's two banks loaded to different RAM areas. NOPing this out removes one of the banks.
+
+<img width="400" alt="image" src="https://github.com/Xeeynamo/sotn-decomp/assets/122322823/80f3aff0-0fb0-4f18-aa6c-2a16eb8b6e88">
+
+
+Tile maps and collision data seem to be loaded by func_606C774. NOPing this out gives the following showing that the tile graphics are loaded but the map is messed up.
+
+<img width="400" alt="image" src="https://github.com/Xeeynamo/sotn-decomp/assets/122322823/82706a10-dff2-48fe-afa5-b9ef3e3f29a7">
+
+These functions all call func_0600f96C which is responsible for writing to an area of Low WRAM around ~26a750. 
+
+This area gets read by instructions at 0x60088BC (func_0600871C) or 0x60099fe (func_060098F0) or 0x6009bee (func_06009AE8). which transfers it to a buffer starting at high WRAM 0x0605C120.
+
+NOPing out func_060098F0 prevents part of the transfer to high WRAM and you get this:
+
+<img width="400" alt="image" src="https://github.com/Xeeynamo/sotn-decomp/assets/122322823/f6b80a0d-d859-4e9e-9cb4-d650b5b5dd4c">
+
+NOPing out func_06009AE8 gets this:
+
+<img width="400" alt="image" src="https://github.com/Xeeynamo/sotn-decomp/assets/122322823/dde65428-b083-4adb-a3d0-99922c12a1fc">
+
+Then 0x0605C120 is processed and transferred to VDP2 Ram by func_60098F0. The instruction that does the write is at 0x6009a04.
