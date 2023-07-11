@@ -19,7 +19,7 @@ r 12:    jsr     @r0
 
 ## Ghidra output patterns:
 
-struct pointer dereference:
+Struct pointer dereference:
 ```
 *(undefined *)(param_1 + 0x11) = 10
 ```
