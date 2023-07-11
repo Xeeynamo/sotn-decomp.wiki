@@ -16,8 +16,7 @@ source "$HOME/.cargo/env"
 
 make -j build_saturn_toolchain_native
 make extract_saturn
-make build_saturn_native
-make check_saturn_native
+make saturn
 ```
 
 ## Identifying Overlays
