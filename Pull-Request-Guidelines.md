@@ -25,3 +25,17 @@ See https://github.com/Xeeynamo/sotn-decomp/blob/master/docs/NAMING.md and https
 ### Continuous Integration Checks
 
 All CI checks should be passing. This means a matching build for all versions and correct code formatting. See the build page for more information on checking this locally. https://github.com/Xeeynamo/sotn-decomp/wiki/Build
+
+### DECOMP_ME_WIP Usage
+DECOMP_ME_WIP is part of the function_finder script that we use to tag decomp.me scratches for inclusion in the output. There are pros and cons to tagging a function:
+
+Pros:
+* If a function is renamed, the scratch will still be associated with it. Otherwise it would be lost.
+* It can avoid function collisions with other projects or overlays since the matching is done by the function name.
+* If the top scraped scratch is a questionable match, it can be overridden.
+
+Cons:
+
+* If there is a better scratch than the one in the source code, it won't be listed in the function_finder output.
+
+The policy right now is that if someone goes to the trouble of submitting a PR requesting this, we will merge it. However it's not really necessary since the scraper should work in 99% of cases.
