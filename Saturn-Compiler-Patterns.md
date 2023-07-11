@@ -21,7 +21,7 @@ r 12:    jsr     @r0
 
 Struct pointer dereference:
 ```
-*(undefined *)(param_1 + 0x11) = 10
+*(undefined *)(param_1 + 0x11) = 10;
 ```
 ```
 param_1->unk11 = 10;
