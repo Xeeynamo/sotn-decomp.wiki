@@ -19,7 +19,7 @@ r 12:    jsr     @r0
 
 ## Equivalent code that produces different asm
 
-The following two functions produce different asm
+The following two functions produce different asm. https://decomp.me/scratch/oNzR9
 
 ```
 bool func_06013320(void) {
