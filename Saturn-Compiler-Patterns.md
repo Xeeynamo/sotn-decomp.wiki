@@ -17,6 +17,21 @@ r 12:    jsr     @r0
 
 ```
 
+## Equivalent code that produces different asm
+
+The following two functions produce different asm
+
+```
+bool func_06013320(void) {
+    if (DAT_060644C0 == 2) {
+        return 1;
+    }
+    return 0;
+}
+
+bool func_06013320(void) { return DAT_060644C0 == 2; }
+```
+
 ## Ghidra output patterns:
 
 Struct pointer dereference:
