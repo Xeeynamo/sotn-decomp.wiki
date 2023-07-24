@@ -52,7 +52,10 @@ Remove all the "Source files to parse by pressing X"
 ![image](https://github.com/Xeeynamo/sotn-decomp/assets/122322823/2b2bc08f-eb2a-4fda-baf8-37310b8f6cf5)
 
 
-Add header files like sattypes.h. Press Parse to Program, Continue, Use Open Archives.
+Add header files like sattypes.h. Press Parse to Program, Continue, Use Open Archives. You should see the new types in the Data Type Manager
+
+![image](https://github.com/Xeeynamo/sotn-decomp/assets/122322823/a2a97f22-7d6e-47da-969f-6674e66872be)
+
 
 
 Now right click on param_1 and edit function signature
