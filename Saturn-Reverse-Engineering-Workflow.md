@@ -19,6 +19,55 @@ make extract_saturn
 make saturn
 ```
 
+## Ghidra Usage
+# Import the file
+File -> Import File
+Accept the defaults
+Yes to Analyze
+Press Analyze on the window that comes up
+
+Our example will be stage_02_li.o
+
+Press G to bring up the goto window.
+Enter `060dca54`
+
+![image](https://github.com/Xeeynamo/sotn-decomp/assets/122322823/1c422f7b-4b63-4024-ac3f-b42299b16201)
+
+Right now there's no function defined.
+
+![image](https://github.com/Xeeynamo/sotn-decomp/assets/122322823/a78f1400-842c-43d4-b5a9-08c752c09991)
+
+Click on the first instruction and press f to make a function
+
+![image](https://github.com/Xeeynamo/sotn-decomp/assets/122322823/32520173-dd72-4810-8f8b-361cba6950cb)
+
+Go to File -> Parse C Source
+
+Set the Architecture to SuperH SH-2
+
+![image](https://github.com/Xeeynamo/sotn-decomp/assets/122322823/5af2b006-1565-4fff-b531-e222180de19b)
+
+Remove all the "Source files to parse by pressing X"
+
+![image](https://github.com/Xeeynamo/sotn-decomp/assets/122322823/2b2bc08f-eb2a-4fda-baf8-37310b8f6cf5)
+
+
+Add header files like sattypes.h. Press Parse to Program, Continue, Use Open Archives.
+
+
+Now right click on param_1 and edit function signature
+
+![image](https://github.com/Xeeynamo/sotn-decomp/assets/122322823/1dfbb48a-85bb-4f98-aef5-867a5419077d)
+
+Change param_1 to Entity*
+
+![image](https://github.com/Xeeynamo/sotn-decomp/assets/122322823/b07f93fb-e26d-468c-8a07-48533e7bea54)
+
+The decompiler output should be improved
+
+![image](https://github.com/Xeeynamo/sotn-decomp/assets/122322823/a19e113e-fdd2-4a73-8be1-9bcb4fa3947f)
+
+
 ## Identifying Overlays
 ### If you already know the address
 If you already know where the overlay is loaded, the process is easier. For example let's do a stage overlay. We know that stages are loaded at `0x060DC000`. This is a an address in High Work Ram. To get the address within High Work Ram, subtract `0x06000000`. So we want to look at `0x000DC000` in Mednafen's debugger.
