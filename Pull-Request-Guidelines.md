@@ -42,4 +42,4 @@ The policy right now is that if someone goes to the trouble of submitting a PR r
 
 ### Entities
 
-For entities, avoid using `.ext.generic` and `.ext`. Make make separate structs for every entity.
+For entities, avoid using `.ext.generic` and `.ext.stub`. Make make separate structs for every entity.
