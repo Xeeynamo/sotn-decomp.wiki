@@ -39,3 +39,7 @@ Cons:
 * If there is a better scratch than the one in the source code, it won't be listed in the function_finder output.
 
 The policy right now is that if someone goes to the trouble of submitting a PR requesting this, we will merge it. However it's not really necessary since the scraper should work in 99% of cases.
+
+### Entities
+
+For entities, avoid using `.ext.generic` and `.ext`. Make make separate structs for every entity.
