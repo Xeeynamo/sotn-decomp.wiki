@@ -43,3 +43,6 @@ The policy right now is that if someone goes to the trouble of submitting a PR r
 ### Entities
 
 For entities, avoid using `.ext.generic` and `.ext.stub`. Make make separate structs for every entity.
+
+### New Overlays
+At this time, we want to figure out more about how the game is structured. For example, there is a large problem with duplicated functions in each overlay that we do not yet have a good solution for. For the time being, we are not accepting PRs for new overlays. We are not setting an exact criteria for when this will be opened up. We are hoping as DRA and the current stage overlays progress, it will become more clear when to add new overlays. If you have work on a new overlay done, open up a PR as a draft so we can track it.
