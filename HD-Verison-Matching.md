@@ -45,3 +45,9 @@ We can check the build.
 ```
  VERSION=hd make build -j && VERSION=hd make check
 ```
+
+Using vbindiff to find differences
+
+```
+vbindiff disks/pspeu/PSP_GAME/USRDIR/res/ps/hdbin/dra.bin ./build/hd/DRA.BIN
+```
