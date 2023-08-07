@@ -33,6 +33,14 @@ D_800DC6EC = 0x800DC758;
 func_800F99B8 = 0x800F98AC;
 ```
 
+Then we can remove the #ifdef to enable the C version in the HD build.
+
+```
+- #if defined(VERSION_HD)
+- INCLUDE_ASM("dra/nonmatchings/5298C", func_800F9F40);
+- #else
+```
+
 We can check the build.
 ```
  VERSION=hd make build -j && VERSION=hd make check
