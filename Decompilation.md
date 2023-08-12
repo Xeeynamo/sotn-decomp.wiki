@@ -15,7 +15,7 @@ alias differ="python3 ./tools/asm-differ/diff.py -mow3 --overlay"
 ```
 
 ## Choosing a function to decompile
-1. We have a list of all of the functions in the repository sorted by approximate difficulty [here](https://raw.githubusercontent.com/Xeeynamo/sotn-decomp/gh-duplicates/functions.md).
+1. We have a list of all of the functions in the repository sorted by approximate difficulty [here](https://github.com/Xeeynamo/sotn-decomp/blob/gh-duplicates/functions.md).
 1. The length of the function and number of branches gives an estimate of the difficulty. Generally, if the function is longer and has more complex control flow, it's going to be harder to get a match.
 1. Jtbl indicates that the function uses jump tables. These require a special process to decompile, explained [here](https://github.com/Xeeynamo/sotn-decomp/wiki/Decompiling-functions-with-jump-tables).
 1. A decomp.me scratch may already exist for the file you are interested in. These are listed in the last column and can be used as a starting point for your work.
