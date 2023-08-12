@@ -13,7 +13,7 @@ Simply invoke `make disk_debug` to create a disk image of the game in `build/` w
 ![image](https://github.com/Xeeynamo/sotn-decomp/assets/6128729/15a040b6-6191-41c4-b2b8-a4a906ed59eb)
 
 
-On PCSX Redux go to Configuration, Emulation and tick the box `8MB`.
+On PCSX Redux go to Configuration, Emulation be sure the `8MB` option is checked and Dynarec CPU is unchecked.
 
 ## Loading the module
 
