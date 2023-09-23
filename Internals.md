@@ -97,7 +97,7 @@ The following is a list of the many stage overlays found in the binary of the ga
 | RNO4 | - | Reverse Caverns |
 | RNZ0 | - | Necromancy Laboratory |
 | RNZ1 | - | Reverse Clock Tower |
-| RTOP | - | Reverse Hallway Entrance to Castle Keep |
+| RTOP | - | Reverse Castle Keep (Hallway Entrance) |
 | RWRP | Yes | Reverse Warp Room |
 | SEL | Yes | Title Screen / Main Menu |
 | ST0 | Yes | Final Stage: Bloodlines (Richter vs. Dracula) |
@@ -106,7 +106,7 @@ The following is a list of the many stage overlays found in the binary of the ga
 | TE3 | - | Test Room 3 |
 | TE4 | - | Test Room 4 |
 | TE5 | - | Test Room 5 |
-| TOP | - | Hallway Entrance to Castle Keep |
+| TOP | - | Castle Keep (Hallway Entrance) |
 | WRP | Yes | Warp Room |
 
 Please note, at the time of writing, not all stage overlays are extracted and available for decompilation. This was a deliberate decision made in an effort to keep the scope of the project manageable during the beginning phase. As the project progresses, more overlays will likely be extracted and made available for decompilation.
