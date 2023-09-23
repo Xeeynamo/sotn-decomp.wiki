@@ -1,4 +1,4 @@
-### Stage Overlays
+### Overlays
 
 | File Name    | Stage                   |
 |--------------|-------------------------|
@@ -9,9 +9,11 @@
 | STAGE_03.PRG | Marble Gallery          |
 | STAGE_04.PRG | Outer Wall              |
 | STAGE_14.PRG | Center / Maria Boss     |
-| STAGE_15.PRG | Underground Garden / Skeleton Leader     |
+| STAGE_15.PRG | Underground Garden / Skeleton Leader |
 | STAGE_16.PRG | Cursed Prison           |
 | BOSS_02.PRG  | Slogra & Gaibon         |
+| LOGO.PRG     | Intro copyright logo    |
+| TITLE.PRG    | Title screen and main menu |
 
 ### Memory mapping (Alucard)
 
