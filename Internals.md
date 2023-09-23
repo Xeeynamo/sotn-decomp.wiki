@@ -70,7 +70,7 @@ The following is a list of the many stage overlays found in the binary of the ga
 | NO0 | - | - |
 | NO1 | - | - |
 | NO2 | - | - |
-| NO3 | Yes | - |
+| NO3 | Yes | Castle Entrance |
 | NO4 | - | - |
 | NP3 | Yes | - |
 | NZ0 | Yes | Alchemy Laboratory |
@@ -100,7 +100,7 @@ The following is a list of the many stage overlays found in the binary of the ga
 | RTOP | - | - |
 | RWRP | Yes | Warp Room (Reverse) |
 | SEL | Yes | Title Screen / Main Menu |
-| ST0 | Yes | - |
+| ST0 | Yes | Final Stage: Bloodlines (Richter vs. Dracula) |
 | TE1 | - | Test Map 1 |
 | TE2 | - | Test Map 2 |
 | TE3 | - | Test Map 3 |
