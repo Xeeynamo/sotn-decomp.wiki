@@ -50,10 +50,10 @@ The following is a list of the many stage overlays found in the binary of the ga
 
 | Overlay | Extracted? | Description |
 | ------- | ---------- | ----------- |
-| ARE | - | - |
-| BO0 | - | - |
-| BO1 | - | - |
-| BO2 | - | - |
+| ARE | - | Colosseum |
+| BO0 | - | Olrox |
+| BO1 | - | Granfaloon |
+| BO2 | - | Minotaurus and Werewolf |
 | BO3 | - | - |
 | BO4 | - | - |
 | BO5 | - | - |
@@ -63,7 +63,7 @@ The following is a list of the many stage overlays found in the binary of the ga
 | CEN | Yes | - |
 | CHI | - | - |
 | DAI | - | - |
-| DRE | Yes | - |
+| DRE | Yes | Nightmare |
 | LIB | - | Long Library |
 | MAD | Yes | - |
 | MAR | - | - |
