@@ -70,9 +70,9 @@ The following is a list of the many stage overlays found in the binary of the ga
 | NO0 | - | Marble Gallery |
 | NO1 | - | Outer Wall |
 | NO2 | - | Olrox's Quarters |
-| NO3 | Yes | Castle Entrance (Forest Intro Cutscene) |
+| NO3 | Yes | Castle Entrance (Intro / Death Cutscene) |
 | NO4 | - | Underground Caverns |
-| NP3 | Yes | Shield Potion / Shortcut Room in Castle Entrance, coming from Marble Gallery |
+| NP3 | Yes | Castle Entrance |
 | NZ0 | Yes | Alchemy Laboratory |
 | NZ1 | - | Clock Tower |
 | RARE | - | Reverse Colosseum |
@@ -93,7 +93,7 @@ The following is a list of the many stage overlays found in the binary of the ga
 | RNO0 | - | Black Marble Gallery |
 | RNO1 | - | Reverse Outer Wall |
 | RNO2 | - | Death Wing's Lair (Reverse Olrox's Quarters) |
-| RNO3 | - | Reverse Entrance (Same starting location as NP3) |
+| RNO3 | - | Reverse Castle Entrance (Same starting location as NP3) |
 | RNO4 | - | Reverse Caverns |
 | RNZ0 | - | Necromancy Laboratory |
 | RNZ1 | - | Reverse Clock Tower |
