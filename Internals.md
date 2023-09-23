@@ -51,21 +51,21 @@ The following is a list of the many stage overlays found in the binary of the ga
 | Overlay | Extracted? | Description |
 | ------- | ---------- | ----------- |
 | ARE | - | Colosseum |
-| BO0 | - | Olrox |
-| BO1 | - | Granfaloon |
-| BO2 | - | Minotaurus and Werewolf |
-| BO3 | - | - |
-| BO4 | - | - |
+| BO0 | - | Olrox (Boss) |
+| BO1 | - | Granfaloon (Boss) |
+| BO2 | - | Minotaurus and Werewolf (Boss) |
+| BO3 | - | Scylla (Boss) |
+| BO4 | - | Doppleganger10 (Boss) |
 | BO5 | - | - |
 | BO6 | - | - |
 | BO7 | - | - |
-| CAT | - | - |
-| CEN | Yes | - |
-| CHI | - | - |
-| DAI | - | - |
+| CAT | - | Catacombs |
+| CEN | Yes | Castle Center |
+| CHI | - | Abandoned Mine |
+| DAI | - | Royal Chapel |
 | DRE | Yes | Nightmare |
 | LIB | - | Long Library |
-| MAD | Yes | - |
+| MAD | Yes | Debug Map |
 | MAR | - | - |
 | NO0 | - | - |
 | NO1 | - | - |
@@ -101,11 +101,11 @@ The following is a list of the many stage overlays found in the binary of the ga
 | RWRP | Yes | - |
 | SEL | Yes | - |
 | ST0 | Yes | - |
-| TE1 | - | - |
-| TE2 | - | - |
-| TE3 | - | - |
-| TE4 | - | - |
-| TE5 | - | - |
+| TE1 | - | Test Map 1 |
+| TE2 | - | Test Map 2 |
+| TE3 | - | Test Map 3 |
+| TE4 | - | Test Map 4 |
+| TE5 | - | Test Map 5 |
 | TOP | - | - |
 | WRP | Yes | - |
 
