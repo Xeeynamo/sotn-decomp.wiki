@@ -53,7 +53,7 @@ The following is a list of the many stage overlays found in the binary of the ga
 | ARE | - | Colosseum |
 | BO0 | - | Olrox (Boss) |
 | BO1 | - | Granfaloon (Boss) |
-| BO2 | - | Minotaurus and Werewolf (Boss) |
+| BO2 | - | Minotaurus / Werewolf (Boss) |
 | BO3 | - | Scylla (Boss) |
 | BO4 | - | Doppleganger10 (Boss) |
 | BO5 | - | Hippogryph (Boss) |
@@ -65,48 +65,48 @@ The following is a list of the many stage overlays found in the binary of the ga
 | DAI | - | Royal Chapel |
 | DRE | Yes | Nightmare |
 | LIB | - | Long Library |
-| MAD | Yes | Debug Map |
+| MAD | Yes | Debug Room |
 | MAR | - | Maria Intro Cutscene (Clock Tower) |
-| NO0 | - | - |
-| NO1 | - | - |
-| NO2 | - | - |
-| NO3 | Yes | Castle Entrance |
-| NO4 | - | - |
-| NP3 | Yes | - |
+| NO0 | - | Marble Gallery |
+| NO1 | - | Outer Wall |
+| NO2 | - | Olrox's Quarters |
+| NO3 | Yes | Castle Entrance (Forest Intro Cutscene) |
+| NO4 | - | Underground Caverns |
+| NP3 | Yes | Shield Potion / Shortcut Room in Castle Entrance, coming from Marble Gallery |
 | NZ0 | Yes | Alchemy Laboratory |
-| NZ1 | - | - |
-| RARE | - | - |
-| RBO0 | - | - |
-| RBO1 | - | - |
-| RBO2 | - | - |
-| RBO3 | - | - |
-| RBO4 | - | - |
-| RBO5 | - | - |
-| RBO6 | - | - |
-| RBO7 | - | - |
-| RBO8 | - | - |
-| RCAT | - | - |
-| RCEN | - | - |
-| RCHI | - | - |
-| RDAI | - | - |
-| RLIB | - | - |
-| RNO0 | - | - |
-| RNO1 | - | - |
-| RNO2 | - | - |
-| RNO3 | - | - |
-| RNO4 | - | - |
-| RNZ0 | - | - |
-| RNZ1 | - | - |
-| RTOP | - | - |
-| RWRP | Yes | Warp Room (Reverse) |
+| NZ1 | - | Clock Tower |
+| RARE | - | Reverse Colosseum |
+| RBO0 | - | Fake Trevor / Fake Grant / Fake Sypha (Boss) |
+| RBO1 | - | Beezelbub (Boss) |
+| RBO2 | - | Death (Boss) |
+| RBO3 | - | Medusa (Boss) |
+| RBO4 | - | The Creature (Boss) |
+| RBO5 | - | Doppleganger40 (Boss) |
+| RBO6 | - | Dracula (Boss) |
+| RBO7 | - | Akmodan II (Boss) |
+| RBO8 | - | Galamoth (Boss) |
+| RCAT | - | Floating Catacombs |
+| RCEN | - | Reverse Castle Center (Shaft Boss Fight) |
+| RCHI | - | Cave (Reverse Abandoned Mine) |
+| RDAI | - | Anti-Chapel |
+| RLIB | - | Forbidden Library |
+| RNO0 | - | Black Marble Gallery |
+| RNO1 | - | Reverse Outer Wall |
+| RNO2 | - | Death Wing's Lair (Reverse Olrox's Quarters) |
+| RNO3 | - | Reverse Entrance (Same starting location as NP3) |
+| RNO4 | - | Reverse Caverns |
+| RNZ0 | - | Necromancy Laboratory |
+| RNZ1 | - | Reverse Keep |
+| RTOP | - | Reverse Hallway Entrance to Castle Keep |
+| RWRP | Yes | Reverse Warp Room |
 | SEL | Yes | Title Screen / Main Menu |
 | ST0 | Yes | Final Stage: Bloodlines (Richter vs. Dracula) |
-| TE1 | - | Test Map 1 |
-| TE2 | - | Test Map 2 |
-| TE3 | - | Test Map 3 |
-| TE4 | - | Test Map 4 |
-| TE5 | - | Test Map 5 |
-| TOP | - | - |
+| TE1 | - | Test Room 1 |
+| TE2 | - | Test Room 2 |
+| TE3 | - | Test Room 3 |
+| TE4 | - | Test Room 4 |
+| TE5 | - | Test Room 5 |
+| TOP | - | Hallway Entrance to Castle Keep |
 | WRP | Yes | Warp Room |
 
 Please note, at the time of writing, not all stage overlays are extracted and available for decompilation. This was a deliberate decision made in an effort to keep the scope of the project manageable during the beginning phase. As the project progresses, more overlays will likely be extracted and made available for decompilation.
