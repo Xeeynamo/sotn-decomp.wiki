@@ -66,7 +66,7 @@ The following is a list of the many stage overlays found in the binary of the ga
 | DRE | Yes | Nightmare |
 | LIB | - | Long Library |
 | MAD | Yes | Debug Room |
-| MAR | - | Maria Intro Cutscene (Clock Tower) |
+| MAR | - | Maria Intro Cutscene (Clock Room) |
 | NO0 | - | Marble Gallery |
 | NO1 | - | Outer Wall |
 | NO2 | - | Olrox's Quarters |
@@ -96,7 +96,7 @@ The following is a list of the many stage overlays found in the binary of the ga
 | RNO3 | - | Reverse Entrance (Same starting location as NP3) |
 | RNO4 | - | Reverse Caverns |
 | RNZ0 | - | Necromancy Laboratory |
-| RNZ1 | - | Reverse Keep |
+| RNZ1 | - | Reverse Clock Tower |
 | RTOP | - | Reverse Hallway Entrance to Castle Keep |
 | RWRP | Yes | Reverse Warp Room |
 | SEL | Yes | Title Screen / Main Menu |
