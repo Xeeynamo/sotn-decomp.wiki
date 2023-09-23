@@ -56,9 +56,9 @@ The following is a list of the many stage overlays found in the binary of the ga
 | BO2 | - | Minotaurus and Werewolf (Boss) |
 | BO3 | - | Scylla (Boss) |
 | BO4 | - | Doppleganger10 (Boss) |
-| BO5 | - | - |
-| BO6 | - | - |
-| BO7 | - | - |
+| BO5 | - | Hippogryph (Boss) |
+| BO6 | - | Richter (Boss) |
+| BO7 | - | Cerberos (Boss) |
 | CAT | - | Catacombs |
 | CEN | Yes | Castle Center |
 | CHI | - | Abandoned Mine |
@@ -66,7 +66,7 @@ The following is a list of the many stage overlays found in the binary of the ga
 | DRE | Yes | Nightmare |
 | LIB | - | Long Library |
 | MAD | Yes | Debug Map |
-| MAR | - | - |
+| MAR | - | Maria Intro Cutscene (Clock Tower) |
 | NO0 | - | - |
 | NO1 | - | - |
 | NO2 | - | - |
@@ -98,8 +98,8 @@ The following is a list of the many stage overlays found in the binary of the ga
 | RNZ0 | - | - |
 | RNZ1 | - | - |
 | RTOP | - | - |
-| RWRP | Yes | - |
-| SEL | Yes | - |
+| RWRP | Yes | Warp Room (Reverse) |
+| SEL | Yes | Title Screen / Main Menu |
 | ST0 | Yes | - |
 | TE1 | - | Test Map 1 |
 | TE2 | - | Test Map 2 |
@@ -107,7 +107,7 @@ The following is a list of the many stage overlays found in the binary of the ga
 | TE4 | - | Test Map 4 |
 | TE5 | - | Test Map 5 |
 | TOP | - | - |
-| WRP | Yes | - |
+| WRP | Yes | Warp Room |
 
 Please note, at the time of writing, not all stage overlays are extracted and available for decompilation. This was a deliberate decision made in an effort to keep the scope of the project manageable during the beginning phase. As the project progresses, more overlays will likely be extracted and made available for decompilation.
 
