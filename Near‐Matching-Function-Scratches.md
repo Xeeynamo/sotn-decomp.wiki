@@ -9,6 +9,8 @@ dra/func_80119F70: https://decomp.me/scratch/jc0Dm - Shuffling of s4, s5, s6 fro
 
 dra/func_80115394: https://decomp.me/scratch/H5NVj - Swapping of registers around line 580 (handling of the array1 variable is very unusual and probably wrong)
 
+dra/EntityNumericDamage: https://decomp.me/scratch/PMg4y - Shuffle of v1, t2, a1 from ASM 24c-3e4
+
 # Incorrect Instructions
 dra/func_8010E570: https://decomp.me/scratch/zO7Fk - If statement at C line 29 is handled wrong
 
