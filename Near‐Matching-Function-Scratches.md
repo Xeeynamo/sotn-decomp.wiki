@@ -5,9 +5,9 @@ In other cases, a function is a mystery to everyone, and nobody is able to get i
 Broadly speaking, for a scratch to be added to this page, the difference which separates the compiled code from the target code should be clear and directly describable in one or two sentences. The scratch should be placed in a heading which generally describes the nature of the mismatch, and the mismatch should be written alongside the scratch, so that anyone browsing it will immediately know where to look to see the issue.
 
 # Register Mismatches
-https://decomp.me/scratch/jc0Dm - Shuffling of s4, s5, s6 from ASM 60-154
+func_80119F70: https://decomp.me/scratch/jc0Dm - Shuffling of s4, s5, s6 from ASM 60-154
 
 # Incorrect Instructions
-https://decomp.me/scratch/zO7Fk - If statement at C line 29 is handled wrong
+func_8010E570: https://decomp.me/scratch/zO7Fk - If statement at C line 29 is handled wrong
 
-https://decomp.me/scratch/GpR80 - Address of string is loaded with lw instead of addiu
+func_800F7F64: https://decomp.me/scratch/GpR80 - Address of string is loaded with lw instead of addiu
