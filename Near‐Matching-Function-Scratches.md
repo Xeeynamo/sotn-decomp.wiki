@@ -9,3 +9,4 @@ https://decomp.me/scratch/jc0Dm - Shuffling of s4, s5, s6 from ASM 60-154
 
 # Incorrect Instructions
 https://decomp.me/scratch/zO7Fk - If statement at C line 29 is handled wrong
+https://decomp.me/scratch/GpR80 - Address of string is loaded with lw instead of addiu
