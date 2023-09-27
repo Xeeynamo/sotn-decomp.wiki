@@ -13,3 +13,6 @@ func_80115394: https://decomp.me/scratch/H5NVj - Swapping of registers around li
 func_8010E570: https://decomp.me/scratch/zO7Fk - If statement at C line 29 is handled wrong
 
 func_800F7F64: https://decomp.me/scratch/GpR80 - Address of string is loaded with lw instead of addiu
+
+# Reordered Instructions
+w_010 func_ptr_80170004 https://decomp.me/scratch/VY68q - Loading of a0 argument for function shouldn't be in delay slot. Mismatch at asm 34 and f8.
