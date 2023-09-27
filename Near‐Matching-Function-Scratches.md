@@ -6,6 +6,7 @@ Broadly speaking, for a scratch to be added to this page, the difference which s
 
 # Register Mismatches
 func_80119F70: https://decomp.me/scratch/jc0Dm - Shuffling of s4, s5, s6 from ASM 60-154
+
 func_80115394: https://decomp.me/scratch/H5NVj - Swapping of registers around line 580 (handling of the array1 variable is very unusual and probably wrong)
 
 # Incorrect Instructions
