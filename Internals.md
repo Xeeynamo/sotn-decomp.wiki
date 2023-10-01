@@ -48,66 +48,89 @@ Contains all the unique logic to handle map specific events, cut-scenes, enemy A
 
 The following is a list of the many stage overlays found in the binary of the game:
 
-| Overlay | Extracted? | Description |
-| ------- | ---------- | ----------- |
-| ARE | - | Colosseum |
-| BO0 | - | Olrox (Boss) |
-| BO1 | - | Granfaloon (Boss) |
-| BO2 | - | Minotaurus / Werewolf (Boss) |
-| BO3 | - | Scylla (Boss) |
-| BO4 | - | Doppleganger10 (Boss) |
-| BO5 | - | Hippogryph (Boss) |
-| BO6 | - | Richter (Boss) |
-| BO7 | - | Cerberos (Boss) |
-| CAT | - | Catacombs |
-| CEN | Yes | Castle Center |
-| CHI | - | Abandoned Mine |
-| DAI | - | Royal Chapel |
-| DRE | Yes | Nightmare |
-| LIB | - | Long Library |
-| MAD | Yes | Debug Room |
-| MAR | - | Maria Intro Cutscene (Clock Room) |
-| NO0 | - | Marble Gallery |
-| NO1 | - | Outer Wall |
-| NO2 | - | Olrox's Quarters |
-| NO3 | Yes | Castle Entrance (Intro / Death Cutscene) |
-| NO4 | - | Underground Caverns |
-| NP3 | Yes | Castle Entrance |
-| NZ0 | Yes | Alchemy Laboratory |
-| NZ1 | - | Clock Tower |
-| RARE | - | Reverse Colosseum |
-| RBO0 | - | Fake Trevor / Fake Grant / Fake Sypha (Boss) |
-| RBO1 | - | Beezelbub (Boss) |
-| RBO2 | - | Death (Boss) |
-| RBO3 | - | Medusa (Boss) |
-| RBO4 | - | The Creature (Boss) |
-| RBO5 | - | Doppleganger40 (Boss) |
-| RBO6 | - | Dracula (Boss) |
-| RBO7 | - | Akmodan II (Boss) |
-| RBO8 | - | Galamoth (Boss) |
-| RCAT | - | Floating Catacombs |
-| RCEN | - | Reverse Castle Center (Shaft Boss Fight) |
-| RCHI | - | Cave (Reverse Abandoned Mine) |
-| RDAI | - | Anti-Chapel |
-| RLIB | - | Forbidden Library |
-| RNO0 | - | Black Marble Gallery |
-| RNO1 | - | Reverse Outer Wall |
-| RNO2 | - | Death Wing's Lair (Reverse Olrox's Quarters) |
-| RNO3 | - | Reverse Castle Entrance (Same starting location as NP3) |
-| RNO4 | - | Reverse Caverns |
-| RNZ0 | - | Necromancy Laboratory |
-| RNZ1 | - | Reverse Clock Tower |
-| RTOP | - | Reverse Castle Keep (Hallway Entrance) |
-| RWRP | Yes | Reverse Warp Room |
-| SEL | Yes | Title Screen / Main Menu |
-| ST0 | Yes | Final Stage: Bloodlines (Richter vs. Dracula) |
-| TE1 | - | Test Room 1 |
-| TE2 | - | Test Room 2 |
-| TE3 | - | Test Room 3 |
-| TE4 | - | Test Room 4 |
-| TE5 | - | Test Room 5 |
-| TOP | - | Castle Keep (Hallway Entrance) |
-| WRP | Yes | Warp Room |
+ID | PSX  | PSP   | Description
+---|------|-------|-------------
+00 | NO0  | STP00 | Marble Gallery
+01 | NO1  | STP01 | Outer Wall
+02 | LIB  | STP02 | Long Library
+03 | CAT  | STP03 | Catacombs
+04 | NO2  | STP04 | Olrox's Quarters
+05 | CHI  | STP05 | Abandoned Mine
+06 | DAI  | STP06 | Royal Chapel
+07 | NP3  | STP07 | Castle Entrance
+08 | CEN  | STP08 | Castle Center
+09 | NO4  | STP09 | Underground Caverns
+0A | ARE  | STP10 | Colosseum
+0B | TOP  | STP11 | Castle Keep (Hallway Entrance)
+0C | NZ0  | STP12 | Alchemy Laboratory
+0D | NZ1  | STP13 | Clock Tower
+0E | WRP  | STP14 | Warp Room
+0F | NO1  | STP15 |
+10 | NO0  | STP16 |
+11 | NO1  | STP17 |
+12 | DRE  | STP18 | Nightmare
+13 | NZ0  | STP19 |
+14 | NZ1  | STP20 |
+15 | LIB  | STP21 |
+16 | BO7  | STP22 | Cerberos (Boss)
+17 | MAR  | STP23 | Maria cutscene (clock room)
+18 | BO6  | STP24 | Richter (Boss)
+19 | BO5  | STP25 | Hippogryph (Boss)
+1A | BO4  | STP26 | Doppleganger10 (Boss)
+1B | BO3  | STP27 | Scylla (Boss)
+1C | BO2  | STP28 | Minotaurus / Werewolf (Boss)
+1D | BO1  | STP29 | Granfaloon (Boss)
+1E | BO0  | STP30 | Olrox (Boss)
+1F | ST0  | STP31 | Final Stage: Bloodlines
+20 | RNO0 | STP32 | Black Marble Gallery
+21 | RNO1 | STP33 | Reverse Outer Wall
+22 | RLIB | STP34 | Forbidden Library
+23 | RCAT | STP35 | Floating Catacombs
+24 | RNO2 | STP36 | Death Wing's Lair
+25 | RCHI | STP37 | Cave (Reverse Abandoned Mine)
+26 | RDAI | STP38 | Anti-Chapel
+27 | RNO3 | STP39 | Reverse Castle Entrance
+28 | RCEN | STP40 | Reverse Castle Center (Shaft Boss Fight)
+29 | RNO4 | STP41 | Reverse Caverns
+2A | RARE | STP42 | Reverse Colosseum
+2B | RTOP | STP43 | Reverse Castle Keep (Hallway Entrance)
+2C | RNZ0 | STP44 | Necromancy Laboratory
+2D | RNZ1 | STP45 | Reverse Clock Tower
+2E | RWRP | STP46 | Reverse Warp Room
+2F | NO1  | STP47 |
+30 | NO1  | STP48 |
+31 | NO1  | STP49 |
+32 | NO1  | STP50 |
+33 | NO1  | STP51 |
+34 | NO1  | STP52 |
+35 | RNZ1 | STP53 |
+36 | RBO8 | STP54 | Galamoth (Boss)
+37 | RBO7 | STP55 | Akmodan II (Boss)
+38 | RBO6 | STP56 | Dracula (Boss)
+39 | RBO5 | STP57 | Doppleganger40 (Boss)
+3A | RBO4 | STP58 | The Creature (Boss)
+3B | RBO3 | STP59 | Medusa (Boss)
+3C | RBO2 | STP60 | Death (Boss)
+3D | RBO1 | STP61 | Beezelbub (Boss)
+3E | RBO0 | STP62 | Fake Trevor / Fake Grant / Fake Sypha (Boss)
+3F | NO1  | STP63 |
+40 | MAD  | STP64 | Debug Room
+41 | NO3  | STP65 | Castle Entrance (Intro / Death Cutscene)
+42 | DAI  | STP66 |
+43 | LIB  | STP67 |
+44 | NO1  | STP68 |
+45 | SEL  | STP69 | Title Screen / Main Menu
+46 | TE1  | STP70 | Test Room 1
+47 | TE2  | STP71 | Test Room 2
+48 | TE3  | STP72 | Test Room 3
+49 | TE4  | STP73 | Test Room 4
+4A | TE5  | STP74 | Test Room 5
+4B | TOP  | STP75 |
+4C | TE2  | STP76 |
+4D | TE2  | STP77 |
+4E | TE2  | STP78 |
+4F | TE2  | STP79 |
+
 
 Please note, at the time of writing, not all stage overlays are extracted and available for decompilation. This was a deliberate decision made in an effort to keep the scope of the project manageable during the beginning phase. As the project progresses, more overlays will likely be extracted and made available for decompilation.
 
