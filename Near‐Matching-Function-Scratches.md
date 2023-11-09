@@ -14,8 +14,6 @@ Broadly speaking, for a scratch to be added to this page, the difference which s
 
 # Incorrect Instructions
 
-* `dra/func_8010E570`: https://decomp.me/scratch/zO7Fk - If statement at C line 29 is handled wrong
-
 * `dra/func_800F7F64`: https://decomp.me/scratch/GpR80 - Address of string is loaded with lw instead of addiu
 
 # Reordered Instructions
