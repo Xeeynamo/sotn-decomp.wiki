@@ -24,7 +24,7 @@ alias differ="python3 ./tools/asm-differ/diff.py -mow3 --overlay"
 ## Function decompilation example
 
 1. Run `sotn` at least once and ensure to get all `OK`
-1. Choose a [function](https://raw.githubusercontent.com/Xeeynamo/sotn-decomp/gh-duplicates/functions.txt) to decompile
+1. Choose a [function](https://github.com/Xeeynamo/sotn-decomp/blob/gh-duplicates/functions.md) to decompile
 1. Check if the function is a [duplicate](#duplicate-functions)
 1. With a CTRL+Shift+F search the function name. You will find a line which targets its assembly counterpart (eg. `INCLUDE_ASM("asm/us/st/wrp/nonmatchings/6FD0", func_801873A0);`)
 1. Run `dec func_801873A0` to decompile the function in the C code
