@@ -1,4 +1,4 @@
-Rendering
+#Rendering
 
 PsyCross seems to be hardcoded with SDL+OpenGL as the only option
 https://github.com/OpenDriver2/PsyCross/blob/bffa65e67e8dcad1a70560f88088e5d2e3030cca/src/render/PsyX_render.cpp#L361
@@ -13,7 +13,7 @@ PsyCross has it https://github.com/OpenDriver2/PsyCross/blob/bffa65e67e8dcad1a70
 
 libValkyrie doesn't seem to https://github.com/Gh0stBlade/libValkyrie/blob/main/Library/LIBGTE.C
 
-Sound
+#Sound
 
 Neither has libsnd.
 
