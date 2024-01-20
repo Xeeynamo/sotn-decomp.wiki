@@ -13,6 +13,18 @@
 | f_00009328      | func_800FD664  | https://decomp.me/scratch/WEMRF            |          |                      |
 | f_000152f4      | Random         |   https://decomp.me/scratch/F5nPH          |          |                      |
 | f_000157b4      | CheckCollision | https://decomp.me/scratch/GZerS            |          |                      |
+| f_0606F798      | LearnSpell     |                                            | y        |                      |
+| f_0606F800      | func_800FDD44  |                                            | y        |                      |
+| f_0606FC60      | IsRelicActive  |                                            | y        |                      |
+| f_060A80E0      | func_8011203C  |                                            | y        |                      |
+
+# ALUCARD.PRG
+
+| Saturn Func     | PSX Func       | Scratch                                    | Matched? | Note                 |
+| -----------     | -----------    | ------------------------------------------ |----------|----------------------|
+| f_060A7DE8      | BatFormFinished|                                            | y        |                      |
+| f_060AA23C      | ControlBatForm |                                            | y        |                      |
+| f_060AC574      |                |                                            | y        | Part of EntityAlucard |
 
 
 # T_BAT.PRG
