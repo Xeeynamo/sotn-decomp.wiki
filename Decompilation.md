@@ -51,6 +51,7 @@ Currently the decomp supports the following SOTN builds:
 * `hd`
 * `pspeu`
 * `saturn`
+
 To switch to a different game build, simply invoke on a terminal `export VERSION=GAME_BUILD_ID` (e.g. to decompile the PSP build, do `export VERSION=pspeu`). By default the version is set to `us`, which is the US build of SOTN for PSX.
 
 ## Tips and tricks
