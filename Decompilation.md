@@ -26,7 +26,7 @@ alias differ="python3 ./tools/asm-differ/diff.py -mow3 --overlay"
 1. Run `sotn` at least once and ensure to get all `OK`
 1. Choose a [function](https://github.com/Xeeynamo/sotn-decomp/blob/gh-duplicates/functions.md) to decompile
 1. Check if the function is a [duplicate](#duplicate-functions)
-1. With a CTRL+Shift+F search the function name. You will find a line which targets its assembly counterpart (eg. `INCLUDE_ASM("asm/us/st/wrp/nonmatchings/6FD0", func_801873A0);`)
+1. With a CTRL+Shift+F search the function name. You will find a line which targets its assembly counterpart (eg. `INCLUDE_ASM("st/wrp/nonmatchings/6FD0", func_801873A0);`)
 1. Run `dec func_801873A0` to decompile the function in the C code
 1. Do a `differ OVERLAY_NAME FUNCTION_NAME` and check if you have to fix any compilation error before proceeding (eg. differ st/wrp func_801873A0)
 1. When differ succeeds, you will get a screen that shows on the left how the original assembly looks like and on the right how your decompiled version translates into.
@@ -44,9 +44,14 @@ These steps involve the website https://decomp.me/ which gives an easy user inte
 1. Paste the assembly for your function into the "Target assembly" pane.
 1. Click "Create scratch".
 
-## NON_MATCHING and NON_EQUIVALENT
+## Switch between the different game builds
 
-TODO
+Currently the decomp supports the following SOTN builds:
+* `us`
+* `hd`
+* `pspeu`
+* `saturn`
+To switch to a different game build, simply invoke on a terminal `export VERSION=GAME_BUILD_ID` (e.g. to decompile the PSP build, do `export VERSION=pspeu`). By default the version is set to `us`, which is the US build of SOTN for PSX.
 
 ## Tips and tricks
 
