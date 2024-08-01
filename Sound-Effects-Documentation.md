@@ -61,3 +61,57 @@ This means that every sound effect with vabId 3 refers to different sounds depen
 ```
 
 See `assets/dra/sfx.json`
+
+## Sound Effect Scripts
+
+SOTN has a system that allows combining notes in a sequence to produce new sound effects. For example let's look at a "cursor" sound effect. If we play sound effect 0x67B, that maps to entry 123 of the g_SfxData array, which as a vabId of 9. 9 is special and indicates to use a script.
+
+```
+void func_8013572C(s16 arg0, u16 volume, s16 distance) {
+...
+    if (g_SfxData[arg0].vabid == 9) {
+```
+
+The script is parsed in `func_80135D8C`:
+
+```
+                    vab = temp_t2[0];
+                    if (vab == -1) {
+                        g_UnkChannelSetting2[i] = 0;
+                        continue;
+                    }
+                    *temp_t3 = temp_t2 + 2;
+                    prog = temp_t2[1];
+                    *temp_t3 = temp_t2 + 3;
+                    note = temp_t2[2];
+                    *temp_t3 = temp_t2 + 4;
+                    tone = temp_t2[3];
+                    *temp_t3 = temp_t2 + 5;
+```
+
+The array of sound effects is D_800C1ECC and is accessed by the `prog` value + 1.
+
+```
+    progId = g_SfxData[arg0].prog + 1;
+    D_8013B628[channel_group] = D_800C1ECC[progId];
+```
+
+The cursor sound effect is entry 2 in that array, which is D_800C0CE8:
+
+```
+   // vab| prog| note| tone| vol | delay
+u8 D_800C0CE8[] = {
+     0x00, 0x05, 0x56, 0x0A, 0x20, 0x01, 
+     0x00, 0x05, 0x4A, 0x0A, 0x68, 0x04, 
+     0x00, 0x05, 0x4A, 0x0A, 0x0E, 0x03, 0xFF,
+};
+```
+
+The system will play 3 sounds with a delay after each one:
+```
+vab 0 prog 05 tone 0A note 56
+vab 0 prog 05 tone 0A note 4A
+vab 0 prog 05 tone 0A note 4A
+```
+
+The 0xFF indicates the end of the sound effect script.
