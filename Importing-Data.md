@@ -62,7 +62,7 @@ Overlay g_StageOverlay = {
 };
 ```
 
-So `D_80180000` is g_StageOverlay for NZ0. Let's import it. Right now in the `config/splat.us.stnz0.yaml` we have:
+We can infer that `D_80180000` is g_StageOverlay for NZ0 because we see the same sequence of function pointers and data pointers. e.g. the first entry is Update, then HitDetection and so forth. Let's import it. Right now in the `config/splat.us.stnz0.yaml` we have:
 
 ```
     subsegments:
@@ -70,7 +70,7 @@ So `D_80180000` is g_StageOverlay for NZ0. Let's import it. Right now in the `co
       - [0x164, layers, rooms]
 ```
 
-Let's add a split so we can do one piece at a time. We that the next data starts at 0x2C:
+Let's add a split so we can do one piece at a time. We see that the next data starts at 0x2C:
 
 ```
 /* 28 80180028 00981B80 */ .word UpdateStageEntities
