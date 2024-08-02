@@ -11,7 +11,9 @@ The game was published multiple times into multiple platforms across the past de
 | jp12         | PS1     | 1998-01-23 | same psx.exe as jp10
 | saturn       | Saturn  | 1998-04-27 |
 | hd           | PS1     | 2006-10-22 | build found in the PSP game
-| xblajp       | PS1     | 2007-06-01 | build found in the XBLA (J) game in \DATA\fonts\fonts.zip
+| xblajp       | XB360   | 2007-06-01 | build found in the XBLA (J) game in \DATA\fonts\fonts.zip
+| xblaus       | XB360   | 2007-03-01 | build found in the XBLA (US) game in \DATA\fonts\fonts.zip
+| xbla-dvd-us  | XB360   | 2007-03-01 | same default.xex as xblaus
 | pspko        | PSP     | 2007-09-07 |
 | pspus        | PSP     | 2007-09-10 |
 | pspjp        | PSP     | 2007-09-14 |
