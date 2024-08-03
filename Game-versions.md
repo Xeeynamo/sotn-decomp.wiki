@@ -11,9 +11,9 @@ The game was published multiple times into multiple platforms across the past de
 | jp12         | PS1     | 1998-01-23 | same psx.exe as jp10
 | saturn       | Saturn  | 1998-04-27 |
 | hd           | PS1     | 2006-10-22 | build found in the PSP game
-| xblajp       | XB360   | 2007-06-01 | build found in the XBLA (J) game in \DATA\fonts\fonts.zip
-| xblaus       | XB360   | 2007-03-01 | build found in the XBLA (US) game in \DATA\fonts\fonts.zip
-| xbla-dvd-us  | XB360   | 2007-03-01 | same default.xex as xblaus
+| xbla-109-jp  | XB360   | 2007-06-22 | build found in the XBLA (J) game in \DATA\fonts\fonts.zip
+| xbla-115-us  | XB360   | 2007-03-07 | build found in the XBLA (US) game in \DATA\fonts\fonts.zip
+| xbla-dvd-us  | XB360   | 2007-03-07 | same default.xex as xblaus
 | pspko        | PSP     | 2007-09-07 |
 | pspus        | PSP     | 2007-09-10 |
 | pspjp        | PSP     | 2007-09-14 |
@@ -49,3 +49,8 @@ It is confirmed to use the [Sega Saturn Development Tool Kit](https://archive.or
 ## hd
 
 This is so far the most intriguing version of the game. Found in every release of the Castlevania Dracula X Chronicles in the `PSP_GAME/USRDIR/res/ps/hdbin` folder, the game looks like a strange PS1 build that was never seen before. It is unused and so far it is not bootable.
+
+## xbla
+
+The xbla versions are significant because they contain source code for SEL, DRA, RIC, WARP all in one big executable: default.xex.
+This big executable also contains a list of original sound effect names.
