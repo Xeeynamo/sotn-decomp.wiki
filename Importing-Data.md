@@ -229,7 +229,7 @@ From `Map appears to have shifted just before D_8018008C (build/us/asm/us/st/nz0
 We can verify this with vbindiff.
 
 ```
-vbindiff ./build/us/NZ0.BIN expected/NZ0.BIN
+vbindiff ./build/us/NZ0.BIN ./expected/build/us/NZ0.BIN
 ```
 ![image](https://github.com/Xeeynamo/sotn-decomp/assets/122322823/ba984c48-61cb-40ba-ad2c-42ce4ce6de1d)
 
