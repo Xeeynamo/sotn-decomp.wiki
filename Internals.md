@@ -224,3 +224,59 @@ TODO
 ## MAD
 
 The debug room overlay `ST/MAD.BIN` was compiled earlier than the first retail release of the game. All the offsets that refers to DRA.BIN points to invalid portions of data or to the wrong API calls, effectively breaking the majority of its original functionalities. That is why the debug room does not contain any object. By compiling the debug room with make mad_fix you can restore it by redirecting the old pointers to the retail version of the game.
+
+## The factory system
+
+Many entities in the game spawn other entities in a roundabout, indirect manner. For example, let's consider the function DoGravityJump, which is used when the player activates their gravity boots. It accelerates the player rapidly into the air, but it also creates a factory, using this syntax:
+
+`CreateEntFactoryFromEntity(g_CurrentEntity, FACTORY(0, 2), 0);`
+
+This will create a factory. The factory is a short-lived entity which exists solely for the purpose of spawning another entity. We pass it a basis entity (in this case g_CurrentEntity) which will act as the parent of our new entity. By default, our new entity gets spawned into the same location as the parent.
+
+The FACTORY() macro is important. It controls the behavior of the factory to determine what child is made, and any parameters related to that.
+
+The first parameter of FACTORY will be passed to the child. The second parameter tells the factory which **blueprint** to use.
+
+### Factory Blueprints
+
+When a factory is created, it has the purpose of spawning a child. It builds that child (hence being called a factory), and does so based on a set of parameters. We call these parameters the "blueprint", the design for building the child. In this case, the gravity jump is creating a factory to use blueprint 2.
+
+To see what blueprints are doing, we can look to `assets/dra/factory_blueprint.json` (note: Richter has his own set of blueprints, so any functions in RIC should look to `assets/ric` for those blueprints). We can then look at blueprint 2, as the blueprint with ID of 2. That is:
+
+```
+{
+            "id": 2,
+            "id_hex": "2",
+            "ram_addr": "800AD1E0",
+            "childId": 3,
+            "unk1": 1,
+            "unk2": {
+                "bit7": true,
+                "bit6": true,
+                "bottom6": 1
+            },
+            "unk3": 0,
+            "unk4": {
+                "topHalf": 2,
+                "bottomHalf": 0
+            },
+            "unk5": 0
+        },
+```
+
+Everything from `childId` down is controlling how the factory behaves. Some factories will spawn multiple child entities, for example. The most important element of the blueprint is the `childId`, which tells us what child is made. In this case, the child is entity #3.
+
+## Child entities
+
+When looking at these child entities, they are numbered and are pulled from a few different tables. Factories in the main game and overlays will pull from `g_DraEntityTbl` (and in Richter's code, `g_RicEntityTbl`). In this case, we will look at the #3 entity (counting from 0 of course) in the DRA entity table, and we find `EntityGravityBootBeam`. Lines right up! This factory will create the blue and white beam from Alucard's feet when gravity jumping.
+
+Weapons are different. You will usually see weapon calls like 
+
+`g_api.CreateEntFactoryFromEntity(self, ((g_HandId + 1) << 0xE) + FACTORY(0x100, 88), 0);`
+
+The use of `g_HandId` is crucial for knowing this is a weapon call. You can look to `func_8011A4D0` to understand how entity update functions are assigned to new entities. Once we identify this as a weapon call, we can look to the blueprints. We have blueprint 88, which says it has child 9 (again, in `assets/dra/factory_blueprint.json`). But this is not the 9th entity in `g_DraEntityTbl`! This is the 9th element in the Weapon struct in `include/weapon.h`. We can count these down and see `func_ptr_80170024`. This factory call will create an entity whose update function is `func_ptr_80170024`.
+
+This process of identifying what a factory does can be a little confusing. Anywhere in the code which uses a `CreateEntFactoryFromEntity` call should ideally have a comment saying what entity is being made from the chosen blueprint.
+
+It would also be nice if we had a macro for something like `WPN_FACTORY()` which would bake in the `g_HandId` logic, which is somewhat bulky.
+
