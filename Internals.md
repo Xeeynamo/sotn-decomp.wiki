@@ -266,7 +266,7 @@ To see what blueprints are doing, we can look to `assets/dra/factory_blueprint.j
 
 Everything from `childId` down is controlling how the factory behaves. Some factories will spawn multiple child entities, for example. The most important element of the blueprint is the `childId`, which tells us what child is made. In this case, the child is entity #3.
 
-## Child entities
+### Child entities
 
 When looking at these child entities, they are numbered and are pulled from a few different tables. Factories in the main game and overlays will pull from `g_DraEntityTbl` (and in Richter's code, `g_RicEntityTbl`). In this case, we will look at the #3 entity (counting from 0 of course) in the DRA entity table, and we find `EntityGravityBootBeam`. Lines right up! This factory will create the blue and white beam from Alucard's feet when gravity jumping.
 
