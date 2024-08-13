@@ -264,7 +264,7 @@ To see what blueprints are doing, we can look to `assets/dra/factory_blueprint.j
         },
 ```
 
-Everything from `childId` down is controlling how the factory behaves. Some factories will spawn multiple child entities, for example. The most important element of the blueprint is the `childId`, which tells us what child is made. In this case, the child is entity #3.
+Everything from `childId` down is controlling how the factory behaves. Some factories will spawn multiple child entities, for example. A lot of these fields are not understood, and should be researched. The most important element of the blueprint is the `childId`, which tells us what child is made. In this case, the child is entity #3.
 
 ### Child entities
 
