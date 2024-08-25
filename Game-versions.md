@@ -53,9 +53,16 @@ This is so far the most intriguing version of the game. Found in every release o
 ## xbla
 
 The xbla versions are significant because they contain source code for SEL, DRA, RIC, WARP all in one big executable: default.xex.
+
 This big executable also contains a list of original sound effect names.
 
-You can decrypt the xex using xextool:
+You can get some info on the executable with xextool:
+
+```
+xextool -l default.xex > info.txt
+```
+
+You can decrypt the xex with:
 
 ```
 xextool -e d default.xex
