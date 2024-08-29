@@ -1,3 +1,30 @@
+## Current AGPL-3.0-or-later Approval Status
+```
+*  821  Luciano Ciccariello
+*  382  bismurphy
+*  290  sozud
+   159  Alejandro Asenjo Nitti
+*   49  Jonathan Hohle
+*   38  Josh Lory
+*   32  ser-pounce
+*   21  SestrenExsis
+*   16  SynaMax
+*   14  Julien Augugliaro
+*   12  Allison Mackenzie Johnson
+*    8  Mark Street
+*    8  Ross Squires
+*    5  frog404
+*    4  Tuomas Tynkkynen
+*    3  NotExactlySiev
+     2  piratesephiroth
+*    1  Javier Córdoba Romero
+     1  MottZilla
+     1  Rainchus
+*    1  smb123w64gb
+
+17/21
+```
+
 ## AGPL-3.0-or-later
 
 ### Pros
