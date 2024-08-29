@@ -1,4 +1,5 @@
 ## Current AGPL-3.0-or-later Approval Status
+`git shortlog -n -s -- src`
 ```
 *  821  Luciano Ciccariello
 *  382  bismurphy
