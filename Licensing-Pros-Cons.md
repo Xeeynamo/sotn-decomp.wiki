@@ -26,6 +26,18 @@
 17/21
 ```
 
+### Remaining unlicensed work 
+
+piratesephiroth
+https://github.com/Xeeynamo/sotn-decomp/pull/729
+https://github.com/Xeeynamo/sotn-decomp/pull/723
+
+MottZilla
+https://github.com/Xeeynamo/sotn-decomp/pull/218
+
+Rainchus
+https://github.com/Xeeynamo/sotn-decomp/pull/21
+
 ## AGPL-3.0-or-later
 
 ### Pros
