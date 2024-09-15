@@ -97,6 +97,8 @@ If you are adding a PSX overlay you will need to:
 
 Stage all the changes with a `git add .`. You should now be able to compile the overlay with `make YOUR_OVERLAY`.
 
+You can also use [this pull request](https://github.com/Xeeynamo/sotn-decomp/pull/1608) as a reference on how to add a new overlay.
+
 Remember to make a separate pull request to the branch `docs` after adding the overlay in [gamemeta.js](https://github.com/Xeeynamo/sotn-decomp/tree/docs/src/gamemeta.js)
 
 ## Resources
