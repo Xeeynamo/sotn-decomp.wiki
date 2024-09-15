@@ -76,6 +76,8 @@ Due to how the game is structured, a lot of duplicate code can be found across t
 
 ## Add new overlay
 
+NOTE: We are slowly adding new overlays over time instead of adding them all at once. If you want to add a new overlay please seek approval via GitHub Issues or via our Discord Server.
+
 Please follow this set-list if you want to add a new overlay into the project:
 
 * Generate splat config (e.g. `VERSION=eu tools/make-config.py no2`)
