@@ -74,6 +74,29 @@ TODO
 
 Due to how the game is structured, a lot of duplicate code can be found across the different overlays. We track a [live list of duplicate functions](https://raw.githubusercontent.com/Xeeynamo/sotn-decomp/gh-duplicates/duplicates.txt). If you aim to decompile a duplicated function you might get around by just copy&pasting it into the right overlay
 
+## Add new overlay
+
+Please follow this set-list if you want to add a new overlay into the project:
+
+* Generate splat config (e.g. `VERSION=eu tools/make-config.py no2`)
+* Add SHA1 checksum in `config/check.{VERSION}.sha`
+* Add build step in `Makefile` (see `build_us` as an example)
+* Add binary build step in `Makefile` (search for `cen:` as an example)
+* Add rule to `.PHONY:` at the end of `Makefile
+* Add `Makefile` step at `format-symbol`
+* Add `Makefile` step at `force_symbols`
+* Add `Makefile` step at `disk_prepare`
+* Modify the README.md to include the progress shield icon
+
+If you are adding a PSX overlay you will need to:
+* Add overlay to `Makefile.psx.mk` (see `PSX_KSTAGES` and similar)
+* Add overlay in `Makefile.psx.mk` at `extract_assets`
+* Add overlay in `Makefile.psx.mk` at `build_assets`
+
+Stage all the changes with a `git add .`. You should now be able to compile the overlay with `make YOUR_OVERLAY`.
+
+Remember to make a separate pull request to the branch `docs` after adding the overlay in [gamemeta.js](https://github.com/Xeeynamo/sotn-decomp/tree/docs/src/gamemeta.js)
+
 ## Resources
 
 * Project Documentation [Style Guide](https://github.com/Xeeynamo/sotn-decomp/blob/master/docs/STYLE.md)
