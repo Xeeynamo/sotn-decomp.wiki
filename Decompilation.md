@@ -88,6 +88,7 @@ Please follow this set-list if you want to add a new overlay into the project:
 * Add `Makefile` step at `format-symbol`
 * Add `Makefile` step at `force_symbols`
 * Add `Makefile` step at `disk_prepare`
+* Add the overlay in `tools/progress.py` as a new `DecompProgressStats` object
 * Modify the README.md to include the progress shield icon
 
 If you are adding a PSX overlay you will need to:
