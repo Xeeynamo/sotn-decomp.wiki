@@ -74,3 +74,18 @@ wsl --set-version "Ubuntu-22.04" 2
 ### I am on a Arch-based Linux distribution
 
 You need to install the AUR packages [`cross-mipsel-linux-gnu-binutils`](https://aur.archlinux.org/packages/cross-mipsel-linux-gnu-binutils) and [`cross-mipsel-linux-gnu-gcc`](https://aur.archlinux.org/packages/cross-mipsel-linux-gnu-gcc) by cloning their repository and by running `makepkg -si`.
+
+### I need to dump my PS1 or Saturn game disc
+
+To dump the PSX or Saturn versions of the game, install `cdrdao` and `toc2cue`.
+
+The argument to `--device` may be different on your system. The BIN, TOC, and CUE should be named in the format `sotn.$VERSION.$EXT`.
+```bash
+sudo apt install -y cdrdao toc2cue
+pushd disks
+cdrdao read-cd --read-raw --datafile sotn.us.bin --device /dev/sr0 --driver generic-mmc-raw sotn.us.toc
+toc2cue sotn.us.toc sotn.us.cue
+popd
+```
+
+This will produce a single file BIN with corresponding CUE and TOC files. The TOC file is not used and can be deleted.
