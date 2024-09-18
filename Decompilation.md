@@ -76,31 +76,40 @@ Due to how the game is structured, a lot of duplicate code can be found across t
 
 ## Add new overlay
 
-NOTE: We are slowly adding new overlays over time instead of adding them all at once. If you want to add a new overlay please seek approval via GitHub Issues or via our Discord Server.
+The game has multiple overlays, one for each [stage](https://github.com/Xeeynamo/sotn-decomp/wiki/Internals#stage), boss, and familiar. Adding new overlays to the decompilation requires prior agreement, either through GitHub Issues or via our Discord Server. This is because adding a new overlay significantly increases the project scope. Gradually adding overlays allows us to better tackle duplicate code and identify common patterns to automate the process.
 
-Please follow this set-list if you want to add a new overlay into the project:
+If you're interested in adding a new overlay, please contact us. You can also add the same overlay from another version of the game. The reference version is `us`, but we're open to overlays from `hd`, `pspeu`, `eu`, `hk` and so on.
 
-* Generate splat config (e.g. `VERSION=eu tools/make-config.py no2`)
-* Add SHA1 checksum in `config/check.{VERSION}.sha`
-* Add build step in `Makefile` (see `build_us` as an example)
-* Add binary build step in `Makefile` (search for `cen:` as an example)
-* Add rule to `.PHONY:` at the end of `Makefile
-* Add `Makefile` step at `format-symbol`
-* Add `Makefile` step at `force_symbols`
-* Add `Makefile` step at `disk_prepare`
-* Add the overlay in `tools/progress.py` as a new `DecompProgressStats` object
-* Modify the README.md to include the progress shield icon
+Below are the steps to add a new overlay, using `cen` with version `hd` as an example. You can also refer to [this pull request](https://github.com/Xeeynamo/sotn-decomp/pull/1608) for guidance.
 
-If you are adding a PSX overlay you will need to:
-* Add overlay to `Makefile.psx.mk` (see `PSX_KSTAGES` and similar)
-* Add overlay in `Makefile.psx.mk` at `extract_assets`
-* Add overlay in `Makefile.psx.mk` at `build_assets`
+### Get an OK with a new overlay 
 
-Stage all the changes with a `git add .`. You should now be able to compile the overlay with `make YOUR_OVERLAY`.
+* Generate the splat config (e.g. `VERSION=hd tools/make-config.py cen`).
+* Add the SHA1 checksum of the targeted overlay in `config/check.{VERSION}.sha`.
+* Add the binary build step in `Makefile` (search for `cen:` as an example).
+* Update the build step `build_{VERSION} in the `Makefile`.
+* Update `.PHONY:` at the end of `Makefile.
 
-You can also use [this pull request](https://github.com/Xeeynamo/sotn-decomp/pull/1608) as a reference on how to add a new overlay.
+If you're adding a PSX overlay, you'll also need to:
+* Add the overlay to `Makefile.psx.mk` (see `PSX_KSTAGES` and similar for reference).
+* Add the overlay to the `extract_assets` list in `Makefile.psx.mk`.
+* Add the overlay to the `build_assets` list in `Makefile.psx.mk`.
 
-Remember to make a separate pull request to the branch `docs` after adding the overlay in [gamemeta.js](https://github.com/Xeeynamo/sotn-decomp/tree/docs/src/gamemeta.js)
+After these steps, running `VERSION=hd make -j` should complete the process and give you an :ok:. Though time-consuming, this is just the first part.
+
+### Add the overlay to the toolchain
+
+* In the `Makefile` add the new overlay to the `format-symbol`.
+* In the `Makefile` add the new overlay to the `force_symbols`.
+* In the `Makefile` add the new overlay to the `disk_prepare`.
+* Add the overlay as a new SrcAsmPair` object in `tools/dups/main.rs`.
+
+### Add the overlay to the Progress Page
+
+* Add the overlay as a new `DecompProgressStats` object in `tools/progress.py`.
+* Update the `README.md` to include the progress shield icon by copying an existing link and changing the overlay name.
+
+After completing these steps, submit a pull request with your changes.Additionally, make a separate pull request targeting the `docs` branch after adding the overlay to [gamemeta.js](https://github.com/Xeeynamo/sotn-decomp/tree/docs/src/gamemeta.js).
 
 ## Resources
 
