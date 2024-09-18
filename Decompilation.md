@@ -84,30 +84,30 @@ Below are the steps to add a new overlay, using `cen` with version `hd` as an ex
 
 ### Get an OK with a new overlay 
 
-* Generate the splat config (e.g. `VERSION=hd tools/make-config.py cen`).
-* Add the SHA1 checksum of the targeted overlay in `config/check.{VERSION}.sha`.
-* Add the binary build step in `Makefile` (search for `cen:` as an example).
-* Update the build step `build_{VERSION} in the `Makefile`.
-* Update `.PHONY:` at the end of `Makefile.
+1. Generate the splat config (e.g. `VERSION=hd tools/make-config.py cen`).
+1. Add the SHA1 checksum of the targeted overlay in `config/check.{VERSION}.sha`.
+1. Add the binary build step in `Makefile` (search for `cen:` as an example).
+1. Update the build step `build_{VERSION} in the `Makefile`.
+1. Update `.PHONY:` at the end of `Makefile.
 
 If you're adding a PSX overlay, you'll also need to:
-* Add the overlay to `Makefile.psx.mk` (see `PSX_KSTAGES` and similar for reference).
-* Add the overlay to the `extract_assets` list in `Makefile.psx.mk`.
-* Add the overlay to the `build_assets` list in `Makefile.psx.mk`.
+1. Add the overlay to `Makefile.psx.mk` (see `PSX_KSTAGES` and similar for reference).
+1. Add the overlay to the `extract_assets` list in `Makefile.psx.mk`.
+1. Add the overlay to the `build_assets` list in `Makefile.psx.mk`.
 
 After these steps, running `VERSION=hd make -j` should complete the process and give you an :ok:. Though time-consuming, this is just the first part.
 
 ### Add the overlay to the toolchain
 
-* In the `Makefile` add the new overlay to the `format-symbol`.
-* In the `Makefile` add the new overlay to the `force_symbols`.
-* In the `Makefile` add the new overlay to the `disk_prepare`.
-* Add the overlay as a new SrcAsmPair` object in `tools/dups/main.rs`.
+1. In the `Makefile` add the new overlay to the `format-symbol`.
+1. In the `Makefile` add the new overlay to the `force_symbols`.
+1. In the `Makefile` add the new overlay to the `disk_prepare`.
+1. Add the overlay as a new SrcAsmPair` object in `tools/dups/main.rs`.
 
 ### Add the overlay to the Progress Page
 
-* Add the overlay as a new `DecompProgressStats` object in `tools/progress.py`.
-* Update the `README.md` to include the progress shield icon by copying an existing link and changing the overlay name.
+1. Add the overlay as a new `DecompProgressStats` object in `tools/progress.py`.
+1. Update the `README.md` to include the progress shield icon by copying an existing link and changing the overlay name.
 
 After completing these steps, submit a pull request with your changes.Additionally, make a separate pull request targeting the `docs` branch after adding the overlay to [gamemeta.js](https://github.com/Xeeynamo/sotn-decomp/tree/docs/src/gamemeta.js).
 
