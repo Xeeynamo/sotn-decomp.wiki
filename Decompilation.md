@@ -88,7 +88,7 @@ Below are the steps to add a new overlay, using `cen` with version `hd` as an ex
 1. Add the SHA1 checksum of the targeted overlay in `config/check.{VERSION}.sha`.
 1. Add the binary build step in `Makefile` (search for `cen:` as an example).
 1. Update the build step `build_{VERSION} in the `Makefile`.
-1. Update `.PHONY:` at the end of `Makefile.
+1. Update `.PHONY:` at the end of `Makefile`.
 
 If you're adding a PSX overlay, you'll also need to:
 1. Add the overlay to `Makefile.psx.mk` (see `PSX_KSTAGES` and similar for reference).
