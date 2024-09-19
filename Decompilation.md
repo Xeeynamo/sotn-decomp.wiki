@@ -95,7 +95,7 @@ If you're adding a PSX overlay, you'll also need to:
 1. Add the overlay to the `extract_assets` list in `Makefile.psx.mk`.
 1. Add the overlay to the `build_assets` list in `Makefile.psx.mk`.
 
-After these steps, running `VERSION=hd make -j` should complete the process and give you an :ok:. Though time-consuming, this is just the first part.
+After these steps, running `VERSION=hd make -j` should complete the process and give you an :ok:. Be sure the build path matches the version and overlay name of what you're targeting. Though time-consuming, this is just the first part.
 
 ### Add the overlay to the toolchain
 
