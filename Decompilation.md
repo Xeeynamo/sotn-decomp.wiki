@@ -10,8 +10,8 @@ Open your `~/.zshrc` or `~/.bashrc` and add the following aliases to make the pr
 
 ```
 alias sotn="make clean && make -j extract && make -j build && make expected"
-alias dec="./tools/decompile.py"
-alias differ="python3 ./tools/asm-differ/diff.py -mow3 --overlay"
+alias dec=".venv/bin/python3 ./tools/decompile.py"
+alias differ=".venv/bin/python3 ./tools/asm-differ/diff.py -mow3 --overlay"
 ```
 
 ## Choosing a function to decompile
