@@ -2,7 +2,7 @@
 
 These instructions assume Ubuntu 22.04 LTS, which is what we are testing against in our CI.
 
-```
+```bash
 apt-get update
 
 # install git and clone the repo
@@ -16,20 +16,12 @@ git submodule update --init --recursive
 # install debian packages
 apt-get install -y $(cat tools/requirements-debian.txt)
 
-# install rust and add to environment
-curl https://sh.rustup.rs -sSf | bash -s -- -y
-echo 'source $HOME/.cargo/env' >> $HOME/.bashrc
-source $HOME/.cargo/env
-
 make update-dependencies
 ```
 
-Dump your US copy of the game as BIN/CUE, put the files inside `sotn-decomp/disks/` name the cue file sotn.us.cue. Then continue with extraction, building and verifying it:
+Dump your US copy of the game as BIN/CUE, put the files inside sotn-decomp/disks/ name the cue file sotn.us.cue. Then continue with extraction, building and verifying it:
 
-```
-# install python packages
-pip3 install -r tools/requirements-python.txt
-
+```bash
 # extract disk, build and check
 make extract_disk
 make extract -j && make build -j
