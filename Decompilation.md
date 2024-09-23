@@ -56,7 +56,7 @@ To switch to a different game build, simply invoke on a terminal `export VERSION
 
 ## Tips and tricks
 
-1. Use [decomp.me](https://decomp.me/) with PSY-Q 3.5. Be aware that the repo is using GCC 2.6.x, therefore the local output might be slightly wrong.
+1. Use [decomp.me](https://decomp.me/) with the "Castlevania: Symphony of the Night" preset.
 1. The “context” section of decomp.me, is provided by the cmd `SOURCE=src/dra/42398.c make context`.
 1. Use [decomp-permuter](https://github.com/simonlindholm/decomp-permuter) to solve some mismatches.
 1. Use [this](https://github.com/mkst/sssv/wiki/Jump-Tables) and [this](https://github.com/pmret/papermario/wiki/GCC-2.8.1-Tips-and-Tricks) guide to understand how some compiler patterns work.
