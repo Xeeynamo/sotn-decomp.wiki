@@ -54,6 +54,8 @@ Currently the decomp supports the following SOTN builds:
 
 To switch to a different game build, simply invoke on a terminal `export VERSION=GAME_BUILD_ID` (e.g. to decompile the PSP build, do `export VERSION=pspeu`). By default the version is set to `us`, which is the US build of SOTN for PSX.
 
+To restore the default version in your environment, run `unset VERSION` .
+
 ## Tips and tricks
 
 1. Use [decomp.me](https://decomp.me/) with the "Castlevania: Symphony of the Night" preset.
