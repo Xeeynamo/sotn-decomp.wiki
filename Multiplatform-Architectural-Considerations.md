@@ -9,7 +9,7 @@ make clean && make extract -j && make build -j && make check
 Build `Sound`
 
 ```
-cmake -B build/pc -DWANT_LIBSND_LLE=1 && cmake --build build/pc
+cmake -B build/pc -G Ninja -DWANT_LIBSND_LLE=1 -DCMAKE_BUILD_TYPE=Debug && cmake --build build/pc
 ```
 
 Run `Sound` and make sure that it starts.
