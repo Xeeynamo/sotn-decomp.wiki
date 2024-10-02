@@ -63,6 +63,7 @@ To restore the default version in your environment, run `unset VERSION` .
 1. Use [decomp-permuter](https://github.com/simonlindholm/decomp-permuter) to solve some mismatches.
 1. Use [this](https://github.com/mkst/sssv/wiki/Jump-Tables) and [this](https://github.com/pmret/papermario/wiki/GCC-2.8.1-Tips-and-Tricks) guide to understand how some compiler patterns work.
 1. Use the `#ifndef NON_MATCHING` if your code is logically equivalent but you cannot yet fully match it.
+1. Some SotN specific register tricks can be found [here](https://github.com/Xeeynamo/sotn-decomp/wiki/Register-Mismatch-Decompilation-Tricks).
 
 ## Jump tables
 
