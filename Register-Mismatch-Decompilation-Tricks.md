@@ -100,7 +100,8 @@ nop
 addiu   s1,s1,-0x80
 ```
 
-Close, but not quite there.  The "tell" on this situation is that we are loading `0x80` into `v0` on psp, but not doing anything with it.  This is most likely a compiler bug, but we can leverage it to know that this is actually a modulo.  The correct translation is
+Close, but not quite there.  The "tell" on this situation is that we are loading `0x80` into `v0` on psp, but not doing anything with it.  
+This may be a compiler bug (it may also be a sort of comment to help debug), but we can leverage it to know that this is actually a modulo.  The correct translation is
 
 ```c
 index = foo % 0x80;
