@@ -12,10 +12,10 @@ Build `Sound`
 cmake -B build/pc -G Ninja -DWANT_LIBSND_LLE=1 -DCMAKE_BUILD_TYPE=Debug && cmake --build build/pc
 ```
 
-Run `Sound` and make sure that it starts.
+Run `sotn` and make sure that it starts.
 
 ```
-./build/pc/Sound ./disks/castlevania.us.bin
+./build/pc/sotn --disk castlevania.us.bin
 ```
 
 castlevania.us.bin should be Track 1 of your dumped bin/cue.
