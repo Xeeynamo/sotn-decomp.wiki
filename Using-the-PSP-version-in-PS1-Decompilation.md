@@ -42,7 +42,7 @@ This can be tricky as many of the symbols used on the PSX side are not mapped ye
 
 Tips:
 * Try to find something unique about the function and grep for that inside `./asm/pspeu/st/no3_psp/nonmatchings`. 
-Is there a call to PlaySfx with a unique ID? Is there an unusual constant you can search for?
+Is there a call to `PlaySfx` with a unique ID? Is there an unusual constant you can search for?
 * File sizes can help - typically extracted PSP assembly is around 30-50% larger than PSX due to being compiled with no optimisations
 * Find links between functions. For example your function may be a small helper function that is not particularly unique, but you know it is called by one specific larger function which has lots of uniqueness. If you find the larger function on PSP, you can find the corresponding call to your smaller function in that assembly.
 
@@ -68,7 +68,8 @@ glabel jtbl_psp_092A1AB0
 
 * When decompiling, to start it is generally best to copy your PSX function straight in and not rely on the M2C output for PSP. With that said, the M2C output can be very useful when refactoring code as it is more likely to have linear code and correct order of operations when compared to the optimised PSX M2C output.
 
-* When working on functions involving `Primitive`, you will likely have lots of mismatches with addresses. This is because the Primitive struct is slightly different on PS1 and PSP. Add a 4-byte member to the structure after the "next" member, and this will shift the addresses to match. For example:
+* When working on functions involving `Primitive`, you will likely have lots of mismatches with addresses. This is because the Primitive struct is slightly different on PSX and PSP. Add a 4-byte member to the structure after the `next` member, and this will shift the addresses to match. 
+For example:
 ```c
 typedef struct Primitive {
     struct Primitive* next;
