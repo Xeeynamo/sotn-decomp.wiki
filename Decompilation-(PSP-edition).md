@@ -45,6 +45,7 @@ Tips:
 Is there a call to `PlaySfx` with a unique ID? Is there an unusual constant you can search for?
 * File sizes can help - typically extracted PSP assembly is around 30-50% larger than PSX due to being compiled with no optimisations
 * Find links between functions. For example your function may be a small helper function that is not particularly unique, but you know it is called by one specific larger function which has lots of uniqueness. If you find the larger function on PSP, you can find the corresponding call to your smaller function in that assembly.
+* The order of the functions is usually the same between the PSP and PSX versions.  If you are having issues finding something unique about your function, you may be able to find a function before it, and search for the address of the next function based on where that function ends. Repeat until you get to the number of your function.  It also works in reverse.
 
 ## Decompiling Tips
 
