@@ -32,7 +32,8 @@ PSP overlays are not fully integrated into the project's build currently. It may
 As an example, let's use the `no3` overlay, and try to get the function for `EntityStrongWarg`.
 
 * Firstly, download [this script](https://gist.github.com/sozud/4c1a2f0e98c1d5d6ea09d073affd168a) locally as `psp-make-config.py`
-* Run `.venv/bin/python3 psp-make-config.py no3`. This will produce a Splat config file in `./config/splat.pspeu.stno3.yaml`
+* Run `source .venv/bin/activate` to activate venv
+* Run `python3 psp-make-config.py no3`. This will produce a Splat config file in `./config/splat.pspeu.stno3.yaml`
 * Run `splat split ./config/splat.pspeu.stno3.yaml` to split the overlay
 
 ## Finding functions
