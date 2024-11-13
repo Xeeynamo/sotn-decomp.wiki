@@ -106,3 +106,54 @@ This may be a compiler bug (it may also be a sort of comment to help debug), but
 ```c
 index = foo % 0x80;
 ```
+
+## # MOVE(v1,v1) (PSP)
+
+There is a weird instruction that gets executed sometimes where the source and destination for a MOVE is the same.  This gets compiled out of the code on PSX, so you won't see it there, but it can cause a lot of register mismatches in PSP.
+
+```nasm
+jal     Random
+nop     
+move    v1,v0
+andi    v1,v1,0x3
+move    v1,v1  #This is the odd move command
+seh     v0,v1
+sh      v0,0xa(s0)
+```
+
+You may try to match that with something like this:
+
+```c
+foo = Random() & 3;
+```
+
+But that will lead to the asm being
+
+```nasm
+jal     Random
+nop     
+move    v1,v0
+andi    v1,v1,0x3
+seh     v1,v1
+sh      v1,0xa(s0)
+```
+
+and missing that odd move.
+
+MOVE is not actually a mips instruction.  It's a psudo-instruction that the assembler uses as it's clearer to what is happening than the actual translation.
+
+```nasm
+move   v1,v0
+#Is actually
+addu   v1, 0, v0
+```
+
+So what we are missing here is an addition.  The compiler is smart enough to get rid of a +0, but if we take a non zero value and subtract it off again, we will get back the missing move
+
+```c
+foo = (Random() & 3) +1 -1;
+```
+
+And that will match the assembly.  In a lot of cases, this also resolves a lot of a0/v0 mismatches as well.  
+
+Likely, one of those values is some sort of #DEFINE and the other is an offset, but we may never actually know.
