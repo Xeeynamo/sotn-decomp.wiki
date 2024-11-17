@@ -3,10 +3,10 @@
 These instructions assume Ubuntu 22.04 LTS, which is what we are testing against in our CI.
 
 ```bash
-apt-get update
+sudo apt-get update
 
 # install git and clone the repo
-apt-get install -y git
+sudo apt-get install -y git
 git clone https://github.com/Xeeynamo/sotn-decomp.git
 cd sotn-decomp
 
@@ -14,12 +14,12 @@ cd sotn-decomp
 git submodule update --init --recursive
 
 # install debian packages
-apt-get install -y $(cat tools/requirements-debian.txt)
+sudo apt-get install -y $(cat tools/requirements-debian.txt)
 
 make update-dependencies
 ```
 
-Dump your US copy of the game as BIN/CUE, put the files inside sotn-decomp/disks/ name the cue file sotn.us.cue. Then continue with extraction, building and verifying it:
+Dump your US copy of the game as BIN/CUE, put the files inside `sotn-decomp/disks/` name the cue file `sotn.us.cue`. Then continue with extraction, building and verifying it:
 
 ```bash
 # extract disk, build and check
@@ -52,6 +52,22 @@ Add-AppxPackage -Path "ubuntu.appxbundle"
 Remove-Item -Path "ubuntu.appxbundle" -Force
 wsl --set-default-version 2
 ```
+
+### I get `/bin/bash line 1: splat: command not found` when I run `make extract_disk`
+
+Run the following command:
+```bash
+python3 -m pip freeze | grep splat || echo "splat is not installed"
+```
+If it shows something like `splat64==0.24.6` then `splat` *is* installed but the binary is not on your `$PATH`.
+
+Run 
+```bash
+export $PATH=$PATH:$HOME/.local/bin
+```
+.. and then run `make extract_disk` again.
+
+**NOTE:** If it says that splat is not installed, you need to run `make update-dependencies`.
 
 ### I am on Windows and I get a `cannot execute binary file: Exec format error`
 
