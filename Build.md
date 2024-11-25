@@ -1,30 +1,55 @@
+## Introduction
+
+These instructions assume you are running **Ubuntu 22.04 LTS**, which is what we are testing against in our CI.
+
+:warning: If any of the commands fail (i.e. give error messages), **STOP** and check the [Troubleshooting](#Troubleshooting) section. :warning:
+
+If you don't see an answer, join the Discord and ask for help - do not blindly continue running commands!
+
 ## Set-up
 
-These instructions assume Ubuntu 22.04 LTS, which is what we are testing against in our CI.
-
 ```bash
+# update apt's package index
 sudo apt-get update
 
-# install git and clone the repo
+# install git
 sudo apt-get install -y git
+
+# clone the repo
 git clone https://github.com/Xeeynamo/sotn-decomp.git
+
+# change directory into the folder containing the cloned repo
 cd sotn-decomp
 
-# update submodules
+# update submodules used by the repo
 git submodule update --init --recursive
 
-# install debian packages
+# install system packages
 sudo apt-get install -y $(cat tools/requirements-debian.txt)
 
+# download compilers + other required tools
 make update-dependencies
 ```
 
-Dump your US copy of the game as BIN/CUE, put the files inside `sotn-decomp/disks/` name the cue file `sotn.us.cue`. Then continue with extraction, building and verifying it:
+### ISO Setup
+
+- Dump your unmodified US copy of the game as BIN/CUE
+- Place the `.bin` and `.cue` files inside `sotn-decomp/disks/`
+  - **NOTE** Name the `.cue` file `sotn.us.cue`. 
+
+Once done, continue with extraction, building and verifying the code matches the original binary:
 
 ```bash
-# extract disk, build and check
-make extract_disk
-make extract -j && make build -j
+# dump files from the iso
+make extract_disk && echo "iso dump OK"
+
+# extract code and data from the dumped files
+make extract -j && echo "extract OK"
+
+# compile the code
+make build -j && echo "build OK"
+
+# confirm that the compiled code matches the original binary
 make check
 ```
 
@@ -36,7 +61,7 @@ make check
 
 In case there are any changes in the `config/` folder, you might need to run `make clean` to reset the extraction.
 
-Some non-matching functions are present in the source preprocessed by the macro `NON_MATCHING`. You can still compile the game binaries by running `CPP_FLAGS=-DNON_MATCHING make`. In theory they might be logically equivalent in-game, but I cannot promise that. Few of them could match by tuning or changing the compiler.
+Some non-matching functions are present in the source preprocessed by the macro `NON_MATCHING`. You can still compile the game binaries by running `CPP_FLAGS=-DNON_MATCHING make`. In theory they might be functionally equivalent in-game, but this is not guaranteed. Few of them could match by tuning or changing the compiler.
 
 ## Troubleshooting
 
@@ -55,7 +80,7 @@ wsl --set-default-version 2
 
 ### I get `/bin/bash line 1: splat: command not found` when I run `make extract_disk`
 
-Run the following command:
+Run the following command to see whether `splat` is installed:
 ```bash
 python3 -m pip freeze | grep splat || echo "splat is not installed"
 ```
