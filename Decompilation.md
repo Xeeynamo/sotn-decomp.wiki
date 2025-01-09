@@ -39,7 +39,7 @@ These steps involve the website https://decomp.me/ which gives an easy user inte
 1. Figure out the file that contains your function and run `SOURCE=path/to/my/function.c make context`
 1. Click "Start Decompiling" on decomp.me
 1. Select "PlayStation"
-1. The compiler should be PSY-Q 3.5 and the preset should be Castlevania.
+1. The compiler should be `gcc 2.6.3-psx + maspsx` and the preset should be `Castlevania: Symphony of the Night`.
 1. Paste ctx.c into the "Context" pane.
 1. Paste the assembly for your function into the "Target assembly" pane.
 1. Click "Create scratch".
