@@ -26,6 +26,8 @@ git submodule update --init --recursive
 
 # install system packages
 sudo apt-get install -y $(cat tools/requirements-debian.txt)
+# if building the Saturn version, this command is required as well
+sudo dpkg -i tools/dosemu-deb/*.deb
 
 # download compilers + other required tools
 make update-dependencies
