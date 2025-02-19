@@ -72,7 +72,7 @@ Open an PowerShell admin command prompt and run the following:
 ```
 dism.exe /online /enable-feature /featurename:VirtualMachinePlatform /all /norestart
 Enable-WindowsOptionalFeature -Online -FeatureName "Microsoft-Windows-Subsystem-Linux" -NoRestart
-Invoke-WebRequest -Uri "https://aka.ms/wslubuntu2204" -OutFile "ubuntu.appxbundle" -UseBasicParsing
+Invoke-WebRequest -Uri "https://wslstorestorage.blob.core.windows.net/wslblob/Ubuntu2404-240425.AppxBundle" -OutFile "ubuntu.appxbundle" -UseBasicParsing
 Add-AppxPackage -Path "ubuntu.appxbundle"
 Remove-Item -Path "ubuntu.appxbundle" -Force
 wsl --set-default-version 2
@@ -101,7 +101,7 @@ You are most likely using WSL1. Open a command prompt and run the following:
 ```
 wsl --set-default-version 2
 wsl -l -v
-wsl --set-version "Ubuntu-22.04" 2
+wsl --set-version "Ubuntu-24.04" 2
 ```
 
 ### I am on a Arch-based Linux distribution
