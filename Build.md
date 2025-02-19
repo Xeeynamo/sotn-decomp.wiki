@@ -1,6 +1,6 @@
 ## Introduction
 
-These instructions assume you are running **Ubuntu 22.04 LTS**, which is what we are testing against in our CI.
+These instructions assume you are running **Ubuntu 24.04 LTS**, which is what we are testing against in our CI.
 
 :warning: If any of the commands fail (i.e. give error messages), **STOP** and check the [Troubleshooting](#Troubleshooting) section. :warning:
 
