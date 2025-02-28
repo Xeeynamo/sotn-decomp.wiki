@@ -2,7 +2,7 @@
 
 This page contains some examples of some unintuitive or tricky compiler tricks that may be SotN specific to get registers to match.
 
-## # GTE/LTE (PSP)
+## GTE/LTE (PSP)
 
 The developers of SotN tended to use `foo > bar` in if statements.  
 
@@ -33,7 +33,7 @@ Which uses the register `v1` instead of `at`.
 The "correct" translation is
 `if (foo> 0x28)`
 
-## # Modulo
+## Modulo
 
 This is a harder one to find in PSX vs PSP.  
 
@@ -107,7 +107,7 @@ This may be a compiler bug (it may also be a sort of comment to help debug), but
 index = foo % 0x80;
 ```
 
-## # MOVE(v1,v1) (PSP)
+## MOVE(v1,v1) (PSP)
 
 There is a weird instruction that gets executed sometimes where the source and destination for a MOVE is the same.  This gets compiled out of the code on PSX, so you won't see it there, but it can cause a lot of register mismatches in PSP.
 
@@ -157,3 +157,42 @@ foo = (Random() & 3) +1 -1;
 And that will match the assembly.  In a lot of cases, this also resolves a lot of a0/v0 mismatches as well.  
 
 Likely, one of those values is some sort of #DEFINE and the other is an offset, but we may never actually know.
+
+## Static function declaration (PSP)
+
+Sometimes function calls can have register mismatches immediately before them that seem impossible to resolve. For example:
+
+```nasm
+ 628:    li      v0,0x415 # expected v1 register
+ 62c:    sh      v0,0x36(s0) # expected v1 register
+ 630:    move    a0,s3
+ 634:    move    a1,s0
+ 638:    jal     func_psp_0925EBA0
+```
+
+In cases like this it can be worthwhile checking if the function being called would reside within the same file as the one being decompiled, and if so, making the function being called `static`:
+
+```c
+static void func_us_801B1200(Primitive* a, Primitive* b) {}
+```
+
+This is hard to verify in decomp.me because functions produce additional assembly, but an empty statically declared function like this at the top of the scratch may resolve mismatches at the point where the function is called. [Example](https://decomp.me/scratch/Wfz6v)
+
+## Use of $at register in `SP(x)` / `SPAD(x)` usage (PSP)
+
+Certain calls to the scratchpad expect use of the $at register. This can be achieved by treating the scratchpad as an array reference, for example:
+
+```nasm
+7b0:    sll     v1,s2,0x4
+7b4:    lui     at,0x1     # expects $at
+7b8:    ori     at,at,0x80 # expects $at
+7bc:    addu    v0,v1,at
+7c0:    sw      v0,0x34(sp)
+```
+
+Expected code is
+```c
+foo = &((long*)(SP(0x80)))[some_var];
+```
+
+`long*` can be replaced with the type of `foo` you are expecting. [Example](https://decomp.me/scratch/ZJDcJ)
