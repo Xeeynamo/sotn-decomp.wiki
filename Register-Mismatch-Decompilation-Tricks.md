@@ -173,7 +173,7 @@ Sometimes function calls can have register mismatches immediately before them th
 In cases like this it can be worthwhile checking if the function being called would reside within the same file as the one being decompiled, and if so, making the function being called `static`:
 
 ```c
-static void func_us_801B1200(Primitive* a, Primitive* b) {}
+static void func_psp_0925EBA0(Primitive* a, Primitive* b) {}
 ```
 
 This is hard to verify in decomp.me because functions produce additional assembly, but an empty statically declared function like this at the top of the scratch may resolve mismatches at the point where the function is called. [Example](https://decomp.me/scratch/Wfz6v)
