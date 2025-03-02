@@ -25,6 +25,9 @@ cd sotn-decomp
 git submodule update --init --recursive
 
 # install system packages
+# If you encounter an error with installing the packages, check the
+# tools/requirements-debian.txt file for the line "./tools/dosemu-deb/*.deb"
+# and remove it if it exists, then try this step again.
 sudo apt-get install -y $(cat tools/requirements-debian.txt)
 # if building the Saturn version, this command is required as well
 sudo dpkg -i tools/dosemu-deb/*.deb
