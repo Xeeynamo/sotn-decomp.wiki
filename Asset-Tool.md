@@ -1,5 +1,3 @@
-# Asset Tool
-
 A utility bundled in [sotn-decomp/tools](https://github.com/Xeeynamo/sotn-decomp/tree/master/tools/sotn-assets) that exports raw data into a human-readable format and imports it back into the source code.
 
 ## Runbook
