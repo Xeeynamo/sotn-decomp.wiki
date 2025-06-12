@@ -141,19 +141,37 @@ A graphics entry describes where the graphics should be uploaded to in the VRAM.
 
 The game can use one bank at the time. The same graphics entry can be used by multiple banks. To save space in the game, `indices` is used to maintain an ordered list of banks. An index of `-1` means NULL, and the game will not load any graphics.
 
-Builds to `src/<ovl_path>/gen/<name>.h` chunks of code using `OVL_EXPORT(gfxBanks)[]` as a public symbol.
+Builds to `src/<ovl_path>/gen/<name>.h` chunks of code using `OVL_EXPORT(gfxBanks)[]` as a public symbol. It internally leverages `GFX_ENTRY`.
 
-### 🪧 layer
+### 🪧 layers
 
-TODO
+`<offset> layers [name]`
+
+Parse and extract to `assets/<ovl_path>/<name>.json` an array of background and foreground layers, used to know how to render a room and where to render the main player in the castle.
+
+A room references to a specific bg/fg pair with `layerId`. A `bg` is optional, and some rooms omit it. On the other hand, `fg` is required and the game will crash without it. A `fg` contains the necessary tiles not only to display the room, but for the player to know how it collides with the room itself.
+
+Builds to `src/<ovl_path>/gen/<name>.h` chunks of code using `OVL_EXPORT(rooms_layers)[]` as a public symbol. It internally leverages `LayerDef`.
 
 ### 🪧 layout
 
-TODO
+`<offset> layout [name]`
+
+Parse and extract to `assets/<ovl_path>/<name>.json` an array of entity lists. A room references to a specific entity list with `entityLayoutId`.
+
+Every list of entities have two dummy entities to delimit the start and the end of a list. A `x: -2, y: -2` described the start of an entity list, and `x: -1, y: -1` is the end. These two entities are ignored by the game engine, but they are necessary for the game functionality. If these two entities are absent or mis-placed, building the asset will throw an explicit error.
+
+Each ID is retrieved by the `enum EntityIDs` found in `src/st/<overlay_name>/<overlay_name>.h`. Whenever an ID is not recognised, an hexadecimal string will be used as a place-holder.
+
+Builds to `src/<ovl_path>/gen/<name>.h` chunks of code using `OVL_EXPORT(rooms_layers)[]` as a public symbol. It internally leverages `LayerDef`.
 
 ### 🪧 paldef
 
-TODO
+`<offset> paldef [name]`
+
+Parse and extract to `assets/<ovl_path>/<name>.json` an array of palette entries.
+
+Builds to `src/<ovl_path>/gen/<name>.h` chunks of code using `OVL_EXPORT(cluts)[]` as a public symbol.
 
 ### 🪧 palette
 
