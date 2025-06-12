@@ -62,6 +62,10 @@ Asset entry format:
 - [offset, type, name, args...]
 ```
 
+Arguments are always positional. Depending on the asset type they can be optional or not. An argument that starts with `--` (e.g. `--skip-build`) is always optional and position-independent.
+
+`name` is often optional. If not specified, `D_{vram+offset}` will be used as a name instead.
+
 ## Asset Build
 
 ```shell
@@ -84,52 +88,106 @@ Caution: Re-running extraction will overwrite existing extracted assets.
 
 ## Asset Types
 
-To implement a new asset type, your Go struct must implement the following interface:
+To implement a new asset type, your Asset Handler must implement the following interface:
 
 * `Name() string`: Returns the YAML type name.
 * `Extract(...)`: Converts binary data to readable files in assets/.
 * `Build(...)`: Converts readable files back into binary/code form.
 * `Info(...)`: Extracts metadata from overlays. Rarely used.
 
+The binary asset has the easiest and smallest handler to understand, useful to use as a base for a new asset handler.
+
+Almost all asset types allow modding, unless stated otherwise.
+
 ### binary
+
+`<offset> binary [name] [extension] [--skip-build]`
+
+Extract the binary data 1:1 to `assets/<ovl_path>/<name>.bin`. The `bin` extension can be overridden with `[extension]`.
+
+Build the asset in `src/<ovl_path>/gen/<name>.h` as an array of bytes. When `--skip-build` is specified, this step is skipped. Useful when the asset could be included with `.incbin` without having to rely to include a big header file in a C file.
 
 ### blueprintsdef
 
-### cmpgfx
+`<offset> blueprintsdef NAME SUBWEAPON_ENUM BLUEPRINT_ENUM`
+
+Parse and extract data into a `assets/<ovl_path>/<name>.yaml` file that describes how each blueprint entry is consumed. Both `SUBWEAPON_ENUM` and `BLUEPRINT_ENUM` are required to document IDs that otherwise would be shown as raw numbers.
+
+Build the YAML in `src/<ovl_path>/gen/<name>.h` as an array of `FactoryBlueprint`. The order of the blueprints from the YAML file is not strict, but all the blueprints from `BLUEPRINT_ENUM` must be present. Adding or removing a blueprint needs to also be reflected on the enum, or viceversa.
+
+### cmpgfx (modding not working)
+
+`<offset> cmpgfx NAME WIDTH HEIGHT BITS_PER_PIXEL [palette_offset]`
+
+Extracts the two files `assets/<ovl_path>/<name>.cmp` and `assets/<ovl_path>/<name>.png`. The PNG file will have the specified `WIDTH` and `HEIGHT`, while the number of colors will be `16` for `BITS_PER_PIXEL=4`, or `256` for `BITS_PER_PIXEL=8`. Optionally, a `palette_offset` can be specified to use a known palette from the same overlay the compressed graphics is extracted from. When not specified, a default gray-scale palette is used instead.
+
+Building will transpose `assets/<ovl_path>/<name>.cmp` to `src/<ovl_path>/gen/<name>.h`. The previously extracted PNG file is ignored. This impacts modding. The reason is because we do not yet have a matching compression algorithm that can convert a PNG back to a CMP 1:1.
 
 ### cutscene
 
+`<offset> cutscene [name]`
+
+Parse and extract to `assets/<ovl_path>/<name>.yaml` a cutscene script. The parsed script is a list of opcodes the game interprets to drive a cutscene.
+
+Builds back `assets/<ovl_path>/<name>.yaml` to `src/<ovl_path>/gen/<name>.h` as an array of bytes. All the opcodes and their parameters are parsed back. If an opcode is invalid, the build will fail returning an error.
+
 ### gfxbanks
+
+TODO
 
 ### layer
 
+TODO
+
 ### layout
+
+TODO
 
 ### paldef
 
+TODO
+
 ### palette
+
+TODO
 
 ### rawgfx
 
+TODO
+
 ### rooms
+
+TODO
 
 ### sfxconfig
 
+TODO
+
 ### skip
 
-A special asset type that performs a dummy operation. It does not produce any file. Its sole purpose is to skip a certain region of data. 
+A special asset type that performs a dummy operation. It does not produce any file. Its sole purpose is to skip a certain region of data.
 
 Takes no parameters.
 
 ### spritebanks
 
+TODO
+
 ### spriteset
+
+TODO
 
 ### spritesheet
 
+TODO
+
 ### subweaponsdef
 
+TODO
+
 ### xamusicconfig
+
+TODO
 
 ## Additional Considerations
 
