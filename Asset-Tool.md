@@ -133,7 +133,15 @@ Builds back `assets/<ovl_path>/<name>.yaml` to `src/<ovl_path>/gen/<name>.h` as 
 
 ### 🪧 gfxbanks
 
-TODO
+`<offset> gfx_banks [name]`
+
+Parse and extract to `assets/<ovl_path>/<name>.json` multiple bank of graphics entires for the stage overlay to upload from memory to the Video RAM.
+
+A graphics entry describes where the graphics should be uploaded to in the VRAM. Based on the graphics location, the entity using the graphics need to use the corresponding tpage and uv coordinates.
+
+The game can use one bank at the time. The same graphics entry can be used by multiple banks. To save space in the game, `indices` is used to maintain an ordered list of banks. An index of `-1` means NULL, and the game will not load any graphics.
+
+Builds to `src/<ovl_path>/gen/<name>.h` chunks of code using `OVL_EXPORT(gfxBanks)[]` as a public symbol.
 
 ### 🪧 layer
 
