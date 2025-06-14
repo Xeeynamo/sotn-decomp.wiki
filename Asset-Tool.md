@@ -145,7 +145,7 @@ Builds to `src/<ovl_path>/gen/<name>.h` chunks of code using `OVL_EXPORT(gfxBank
 
 ### 🪧 headergfx
 
-`<offset> headergfx [NAME] [palette_offset]`
+`<offset> headergfx [name] [palette_offset]`
 
 Extracts the file `assets/<ovl_path>/<name>.png`. The PNG file will get width and height from the first two bytes of the data, and the palette size will always be of 16 colors. Optionally, a `palette_offset` can be specified to use a known palette from the same overlay the compressed graphics is extracted from. When not specified, a default gray-scale palette is used instead.
 
