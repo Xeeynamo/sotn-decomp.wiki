@@ -12,6 +12,8 @@ The following guide is a step-by-step tutorial on how to install the Maria PSP f
 
 ℹ️ You can supply a modified disk image of Castlevania: Symphony of the Night for PlayStation 1. But we do not support it nor we can guarantee it will work.
 
+⚠️ Do not redistribute any files without permission, and make sure to follow the terms of the included license file. Unless otherwise stated, this page is the official source for the most up-to-date version of the mod, including the latest features and bug fixes.
+
 ## Step 1: place your game files
 
 * You need to rename your PlayStation 1 copy of Castlevania: Symphony of the Night as `sotn.us.bin`. Windows tends to hide file extensions by default, in that case renaming it to `sotn.us` will just work.
