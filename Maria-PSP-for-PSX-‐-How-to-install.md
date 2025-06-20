@@ -12,7 +12,11 @@ The following guide is a step-by-step tutorial on how to install the Maria PSP f
 
 ℹ️ You can supply a modified disk image of Castlevania: Symphony of the Night for PlayStation 1. But we do not support it nor we can guarantee it will work.
 
+## Disclaimer
+
 ⚠️ Do not redistribute any files without permission, and make sure to follow the terms of the included license file. Unless otherwise stated, this page is the official source for the most up-to-date version of the mod, including the latest features and bug fixes.
+
+ℹ️ This mod is the result of years of research by the [all the contributors](https://github.com/Xeeynamo/sotn-decomp/graphs/contributors) to the sotn-decomp project. Both the mod and the decompilation are free and open source. Please give proper credit by mentioning the project when discussing or sharing the mod. Any enhancements or direct derivative works must also remain open source. This is essential to ensure the community can continue to grow and create new mods.
 
 ## Step 1: place your game files
 
