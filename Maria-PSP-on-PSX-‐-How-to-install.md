@@ -27,7 +27,7 @@ Once you start Docker Desktop on your Windows or macOS, you should see a screen 
 
 ## Step 3: locate the Maria PSP for PSX mod
 
-On the search bar at the top centre, type `xeeynamo/sotn-mariapsp-forpsx` and click the _Run_ button. It will take a while to download, so be patient.
+On the search bar at the top center, type `xeeynamo/sotn-mariapsp-forpsx` and click the _Run_ button. It will take a while to download, so be patient.
 
 ![image](https://github.com/user-attachments/assets/78174e44-bbbc-4b47-8a68-52b46b417815)
 
