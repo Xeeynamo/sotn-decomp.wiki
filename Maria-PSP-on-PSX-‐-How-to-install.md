@@ -45,6 +45,6 @@ This step will take a few minutes, depending on your computer. You know it finis
 
 ## Step 6: play the mod
 
-In the same folder where you have your two Castlevania games, there will be a new folder called `mariapsp-forpsx`. Inside, the file `sotn-patched.us.bin` is the one you will use to play on your emulator or console. Enjoy!
+In the same folder where you have your two Castlevania games, there will be a new folder called `mariapsp-forpsx`. Inside that folder, you will find `sotn-patched.us.bin`. This is the patched game image to use with your emulator or console. Enjoy!
 
 ![image](https://github.com/user-attachments/assets/98f9bc7d-dfca-422e-bb26-bac2b185d126)
