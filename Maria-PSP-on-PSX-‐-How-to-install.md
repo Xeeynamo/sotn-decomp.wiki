@@ -35,7 +35,7 @@ On the search bar at the top centre, type `xeeynamo/sotn-mariapsp-forpsx` and cl
 
 Under _Optional Settings_, in the _Volume_  section click on the three blue dots where it says _Host path_, and select your computer folder where you have your two Castlevania games. Then on _Container Path_ write `/disks`. Once you press the button _Run_, your computer will install the Maria PSP for PSX mod.
 
-![image](https://github.com/user-attachments/assets/aaee7a7f-b5df-4779-867b-640fcd14b832)
+![image](https://github.com/user-attachments/assets/a1ce727a-3385-4171-bdc9-1b27a70e288f)
 
 ## Step 5: install the mod
 
