@@ -1,6 +1,6 @@
 # Install guide
 
-The following guide is a step-to-step tutorial on how to install the Maria PSP for PSX mod. This guide works on Windows, macOS, and Linux.
+The following guide is a step-by-step tutorial on how to install the Maria PSP for PSX mod. This guide works on Windows, macOS, and Linux.
 
 ## Requirements
 
