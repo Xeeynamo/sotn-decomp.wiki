@@ -1,6 +1,6 @@
 # Install guide
 
-The following guide is a step-to-step tutorial on how to install the Maria PSP for PSX mod. This guide will work on Windows, macOS and Linux.
+The following guide is a step-to-step tutorial on how to install the Maria PSP for PSX mod. This guide works on Windows, macOS, and Linux.
 
 ## Requirements
 
@@ -8,20 +8,20 @@ The following guide is a step-to-step tutorial on how to install the Maria PSP f
 * Disk image of [Castlevania: Dracula X Chronicles (EU, PSP)](http://redump.org/disc/4528/)
 * [Docker Desktop](https://www.docker.com/products/docker-desktop/)
 
-⚠️ The American version of Castlevania Dracula X Chronicles will NOT work! You need the European version `ULES-00841`. 
+⚠️ You **must** use the European version of Castlevania Dracula X Chronicles will NOT work! The American version is not supported.
 
 ℹ️ You can supply a modified disk image of Castlevania: Symphony of the Night for PlayStation 1. But we do not support it nor we can guarantee it will work.
 
 ## Step 1: place your game files
 
-* You need to rename your PlayStation 1 copy of Castlevania: Symphony of the Night as `sotn.us.bin`. Windows have the tendency of hiding the full name of a file, in that case renaming it to `sotn.us` will just work.
+* You need to rename your PlayStation 1 copy of Castlevania: Symphony of the Night as `sotn.us.bin`. Windows tends to hide file extensions by default, in that case renaming it to `sotn.us` will just work.
 * You then need to rename your PlayStation Portable copy of Castlevania: Dracula X Chronicles as `sotn.pspeu.iso`. If Windows hides the extension name from your file, `sotn.pspeu` will just work.
 
 ![image](https://github.com/user-attachments/assets/2ced43bc-8d72-49c9-97df-51b84780d25a)
 
 ## Step 2: start Docker Desktop
 
-Once you start Docker Desktop on your Windows or macOS, you will be welcomed with the screen shown in the picture below.
+Once you start Docker Desktop on your Windows or macOS, you should see a screen like the one below.
 
 ![image](https://github.com/user-attachments/assets/7ada8f3d-3382-4e79-8feb-08f31a8c0dae)
 
@@ -33,13 +33,13 @@ On the search bar at the top centre, type `xeeynamo/sotn-mariapsp-forpsx` and cl
 
 ## Step 4: prepare the mod
 
-Under _Optional Settings_, in the _Volume_  section click on the three blue dots where it says _Host path_, and select your computer folder where you have your two Castlevania games. Then on _Container Path_ write `/disks`. Once you press the button _Run_, your computer will install the Maria PSP for PSX mod.
+Under _Optional Settings_, in the _Volume_  section click the three blue dots next to _Host path_, and select your computer folder where you have your two Castlevania games. Then on _Container Path_ write `/disks`. Once you press the button _Run_, your computer will install the Maria PSP for PSX mod.
 
 ![image](https://github.com/user-attachments/assets/a1ce727a-3385-4171-bdc9-1b27a70e288f)
 
 ## Step 5: install the mod
 
-This step will take a few minutes, depending from your computer. You know it finished when the ▶️ button becomes blue.
+This step will take a few minutes, depending on your computer. You know it finished when the ▶️ button becomes blue.
 
 ![image](https://github.com/user-attachments/assets/e4763e15-e15d-4754-999a-e6f14df1f011)
 
