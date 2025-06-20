@@ -8,7 +8,7 @@ The following guide is a step-to-step tutorial on how to install the Maria PSP f
 * Disk image of [Castlevania: Dracula X Chronicles (EU, PSP)](http://redump.org/disc/4528/)
 * [Docker Desktop](https://www.docker.com/products/docker-desktop/)
 
-⚠️ You **must** use the European version of Castlevania Dracula X Chronicles will NOT work! The American version is not supported.
+⚠️ You **must** use the European version of Castlevania Dracula X Chronicles or it will NOT work! The American version is not supported.
 
 ℹ️ You can supply a modified disk image of Castlevania: Symphony of the Night for PlayStation 1. But we do not support it nor we can guarantee it will work.
 
