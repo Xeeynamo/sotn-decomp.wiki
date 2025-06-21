@@ -1,4 +1,4 @@
-This mod replaces Richter with Maria from the Symphony of the Night copy found in Castlevania: Dracula X Chronicles.
+This mod replaces Richter with Maria from the Symphony of the Night copy found in Castlevania: Dracula X Chronicles. This means you have to type "_RICHTER_" when starting a new game, and existing saves with Richter will load Maria instead.
 
 The following guide is a step-by-step tutorial on how to install the Maria PSP for PSX mod. This guide works on Windows, macOS, and Linux.
 
