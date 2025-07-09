@@ -130,6 +130,6 @@ This will produce a single file BIN with corresponding CUE and TOC files. The TO
 
 ### I get `SyntaxError: f-string` during the build when a Python script executes
 
-Make sure you are running at least Python 3.12.x
+Make sure you have installed a version Python of that is at least v3.12.x
 
 Note this may not be installed out of the box with your current distro version and you may need to install it manually.
