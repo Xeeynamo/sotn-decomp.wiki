@@ -10,3 +10,6 @@ We haven't decompiled enough of an existing shared level to add one of these. Th
 
 # Add Japanese PSX versions
 This is significantly less difficult than the Saturn work but is very tedious. Splat yamls need to be created for all ~70 overlays, any code differences figured out, and all the data/code splits figured out.
+
+# PC Port
+There's a number of difficulties with making a PC port. The PSX version uses the Psy-Q API directly with no abstraction, so a Psy-Q emulation layer would need to be used. There's also portability problems with the usage of 32-bit pointers for 64-bit systems. The original game also has various bugs that work by accident like dereferencing null pointers or reading past the end of arrays.
