@@ -4,7 +4,7 @@ The following guide is a step-by-step tutorial on how to install the Maria PSP f
 
 ## Preface
 
-This tutorial assumes you do not already have the Docker CLI installed. Docker Desktop is recommended as it is available on all operating systems, and support both x86/x64 and ARM. f you already have Docker installed, you can skip Docker Desktop and simply open a terminal in the folder containing your ISOs, then run:
+This tutorial assumes you do not already have the Docker CLI installed. Docker Desktop is recommended as it is available on all operating systems, and support both x86/x64 and ARM. If you already have Docker installed, you can skip Docker Desktop and simply open a terminal in the folder containing your ISOs, then run:
 
 ```shell
 docker run -v .:/disks xeeynamo/sotn-mariapsp-forpsx`.
@@ -26,7 +26,7 @@ docker run -v .:/disks xeeynamo/sotn-mariapsp-forpsx`.
 
 ℹ️ This mod is the result of years of research by the [all the contributors](https://github.com/Xeeynamo/sotn-decomp/graphs/contributors) to the sotn-decomp project. Both the mod and the decompilation are free and open source. Please give proper credit by mentioning the project when discussing or sharing the mod. Any enhancements or direct derivative works must also remain open source. This is essential to ensure the community can continue to grow and create new mods.
 
-## Step 1: place your game files
+## Step 1: prepare the game files
 
 * You need to rename your PlayStation 1 copy of Castlevania: Symphony of the Night as `sotn.us.bin`. Windows tends to hide file extensions by default, in that case renaming it to `sotn.us` will just work.
 * You then need to rename your PlayStation Portable copy of Castlevania: Dracula X Chronicles as `sotn.pspeu.iso`. If Windows hides the extension name from your file, `sotn.pspeu` will just work.
