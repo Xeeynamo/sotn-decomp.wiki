@@ -7,7 +7,7 @@ The following guide is a step-by-step tutorial on how to install the Maria PSP f
 This tutorial assumes you do not already have the Docker CLI installed. Docker Desktop is recommended as it is available on all operating systems, and support both x86/x64 and ARM. If you already have Docker installed, you can skip Docker Desktop and simply open a terminal in the folder containing your ISOs, then run:
 
 ```shell
-docker run -v .:/disks xeeynamo/sotn-mariapsp-forpsx`.
+docker run -v .:/disks xeeynamo/sotn-mariapsp-forpsx
 ```
 
 ## Requirements
