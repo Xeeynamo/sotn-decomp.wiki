@@ -2,6 +2,14 @@ This mod replaces Richter with Maria from the Symphony of the Night copy found i
 
 The following guide is a step-by-step tutorial on how to install the Maria PSP for PSX mod. This guide works on Windows, macOS, and Linux.
 
+## Preface
+
+This tutorial assumes you do not already have the Docker CLI installed. Docker Desktop is recommended as it is available on all operating systems, and support both x86/x64 and ARM. f you already have Docker installed, you can skip Docker Desktop and simply open a terminal in the folder containing your ISOs, then run:
+
+```shell
+docker run -v .:/disks xeeynamo/sotn-mariapsp-forpsx`.
+```
+
 ## Requirements
 
 * Disk image of [Castlevania: Symphony of the Night (US, PSX)](http://redump.org/disc/3379/)
