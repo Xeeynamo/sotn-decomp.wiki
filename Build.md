@@ -77,10 +77,9 @@ Open an PowerShell admin command prompt and run the following:
 ```
 dism.exe /online /enable-feature /featurename:VirtualMachinePlatform /all /norestart
 Enable-WindowsOptionalFeature -Online -FeatureName "Microsoft-Windows-Subsystem-Linux" -NoRestart
-Invoke-WebRequest -Uri "https://wslstorestorage.blob.core.windows.net/wslblob/Ubuntu2404-240425.AppxBundle" -OutFile "ubuntu.appxbundle" -UseBasicParsing
-Add-AppxPackage -Path "ubuntu.appxbundle"
-Remove-Item -Path "ubuntu.appxbundle" -Force
+wsl --install
 wsl --set-default-version 2
+wsl --install Ubuntu-24.04
 ```
 
 ### I get `/bin/bash line 1: splat: command not found` when I run `make extract_disk`
