@@ -21,6 +21,8 @@ On PCSX Redux go to Configuration, Emulation be sure the `8MB` option is checked
 
 You need to enable the Bat Card from the menu. This will load the debug module from the disk. If you want to re-load the module you need to select another Familar Card, un-pause, pause again and select the Bat Card once more.
 
+You can get the bat card by setting the byte at `0x80097976` to `1` ([ref](https://gamefaqs.gamespot.com/ps/196885-castlevania-symphony-of-the-night/faqs/52789)).
+
 ## The main screen
 
 ![image](https://github.com/Xeeynamo/sotn-decomp/assets/6128729/b528425a-ea6c-4c10-9c19-522612d0ad2a)
