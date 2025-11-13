@@ -29,11 +29,14 @@ git submodule update --init --recursive
 # tools/requirements-debian.txt file for the line "./tools/dosemu-deb/*.deb"
 # and remove it if it exists, then try this step again.
 sudo apt-get install -y $(cat tools/requirements-debian.txt)
+sudo apt-get install -y rustup
+rustup default stable
 # if building the Saturn version, this command is required as well
 sudo dpkg -i tools/dosemu-deb/*.deb
 
 # download compilers + other required tools
 make update-dependencies
+rustup update
 ```
 
 ### ISO Setup
