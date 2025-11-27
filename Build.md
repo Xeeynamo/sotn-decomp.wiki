@@ -12,6 +12,9 @@ If you don't see an answer, join the Discord and ask for help - do not blindly c
 # update apt's package index
 sudo apt-get update
 
+# install go
+sudo snap install --classic go
+
 # install git
 sudo apt-get install -y git
 
@@ -84,6 +87,9 @@ wsl --install
 wsl --set-default-version 2
 wsl --install Ubuntu-24.04
 ```
+
+### I get `/bin/bash line 1: go: command not found` when I run `make extract_disk`
+Install the Go binary - there are multiple ways to do this but [using PPA or Snap](https://go.dev/wiki/Ubuntu#using-ppa) are likely easiest depending on your platform.
 
 ### I get `/bin/bash line 1: splat: command not found` when I run `make extract_disk`
 
