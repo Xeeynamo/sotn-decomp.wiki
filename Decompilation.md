@@ -97,11 +97,11 @@ After these steps, running `VERSION=hd make -j` should complete the process and 
 1. In the `Makefile` add the new overlay to the `force_symbols`.
 1. In the `Makefile` add the new overlay to the `disk_prepare`.
 1. Add the overlay as a new `SrcAsmPair` object in `tools/dups/main.rs`.
-1. Add the overlay paths `asset_path`, `src_path`, `splat_config_path` to `assets.[version].yaml`
 
 ### Add the overlay to the Progress Page
 
 1. Add the overlay as a new `DecompProgressStats` object in `tools/progress.py`.
+1. Add the overlay paths `asset_path`, `src_path`, `splat_config_path` to `assets.[version].yaml` to support decomp.dev
 
 ### Add any new source files to your commit
 
