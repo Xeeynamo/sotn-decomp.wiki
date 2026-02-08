@@ -119,7 +119,7 @@ wsl --set-version "Ubuntu-24.04" 2
 
 ### I am on a Arch-based Linux distribution
 
-You need to install the AUR packages [`cross-mipsel-linux-gnu-binutils`](https://aur.archlinux.org/packages/cross-mipsel-linux-gnu-binutils) and [`cross-mipsel-linux-gnu-gcc`](https://aur.archlinux.org/packages/cross-mipsel-linux-gnu-gcc) by cloning their repository and by running `makepkg -si`.
+You need to install the AUR packages [`mipsel-linux-gnu-binutils`](https://aur.archlinux.org/packages/mipsel-linux-gnu-binutils) and [`mipsel-linux-gnu-gcc`](https://aur.archlinux.org/packages/mipsel-linux-gnu-gcc) by cloning their repository and by running `makepkg -si`.
 
 ### I need to dump my PS1 or Saturn game disc
 
