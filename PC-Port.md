@@ -7,13 +7,13 @@ Since the decomp project began, contributors have had several driving factors an
 * Uncovering unused or deeply buried logic
 * Learning and fun
 
-One secondary goal which has always been a question on many peoples' mind is "will there be a [PC] port?".
+One secondary goal which has always been a question on many peoples' mind is _"will there be a [PC] port?"_.
 Here we aim to answer some frequently asked questions about a SoTN port - it is non exhaustive so please drop by on [Discord](https://sotn-discord.xee.dev/) if you have any questions which are not answered here.
 
 # TLDR - current state
 
-* A working end to end port of the game **does not currently exist**. Anyone who tells you otherwise is incorrect
-* It is planned, but secondary to the decompilation work (the decompilation is required to be complete before a full port is complete)
+* A working end to end port of the game based on the decomp **does not currently exist**. Anyone who tells you otherwise is incorrect
+* It is planned, but secondary to the decompilation work, which completion is required to be complete before a full port is complete.
 * There is no _known_ release date or end date, for either the decompilation work or the porting work
 * Finishing decompilation does not mean a port will become immediately available, as they are two separate pieces of work
 
@@ -64,25 +64,26 @@ Note that none of these are "production ready" and are only presented here as ex
 
 ## Building
 
-First extract and build the US version:
+If you did not do it yet, familiarize with the [Build guide](https://github.com/Xeeynamo/sotn-decomp/wiki/Build) to generate a successful game build.
+
+You can generate the port build with:
 
 ```
-make clean && make extract -j && make build -j && make check
-```
-
-Build `Sound`
-
-```
-cmake -B build/pc -G Ninja -DWANT_LIBSND_LLE=1 -DCMAKE_BUILD_TYPE=Debug && cmake --build build/pc
+cmake -B build/pc -GNinja -DCMAKE_BUILD_TYPE=Debug -DUSE_PLAYER_MARIA=1 && cmake --build build/pc
 ```
 
 Run `sotn` and make sure that it starts.
 
 ```
-./build/pc/sotn --disk castlevania.us.bin
-```
+# Run starting from the title screen
+./build/pc/sotn --disk disks/sotn.us.cue
 
-castlevania.us.bin should be Track 1 of your dumped bin/cue.
+# Jump to a specified stage
+./build/pc/sotn --disk disks/sotn.us.cue --stage nz0
+
+# Play with any other character
+./build/pc/sotn --disk disks/sotn.us.cue --stage nz0 --player 2
+```
 
 ## Adding a stage
 
@@ -100,7 +101,7 @@ set(SOURCE_FILES_STAGE_WRP
 And add it to the core files
 
 ```
-set(SOURCE_FILES_CORE
+set(SOURCE_FILES_SOTN
     ${SOURCE_FILES_STAGE_WRP} <- new
 )
 ```
