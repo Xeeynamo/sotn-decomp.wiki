@@ -8,7 +8,7 @@ Since the decomp project began, contributors have had several driving factors an
 * Learning and fun
 
 One secondary goal which has always been a question on many peoples' mind is "will there be a [PC] port?".
-Here we aim to answer some frequently asked questions about a SoTN port - it is non exhaustive so please drop by on Discord if you have any questions which are not answered here.
+Here we aim to answer some frequently asked questions about a SoTN port - it is non exhaustive so please drop by on [Discord](https://sotn-discord.xee.dev/) if you have any questions which are not answered here.
 
 # TLDR - current state
 
@@ -26,7 +26,8 @@ Here we aim to answer some frequently asked questions about a SoTN port - it is 
 
 ## How can I help with porting efforts?
 
-* If there is decompilation remaining, best help is directed there. Best to reach out on [Discord](https://sotn-discord.xee.dev/) and ask what you can assist with
+* If there is decompilation remaining, efforts are most useful there. Reach out on [Discord](https://sotn-discord.xee.dev/) and ask what you can assist with
+* For information on how to work on the port, see Development section below.
 
 ## What will be possible via porting?
 
