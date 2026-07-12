@@ -69,7 +69,7 @@ If you did not do it yet, familiarize with the [Build guide](https://github.com/
 You can generate the port build with:
 
 ```
-cmake -B build/pc -GNinja -DCMAKE_BUILD_TYPE=Debug -DUSE_PLAYER_MARIA=1 && cmake --build build/pc
+cmake -B build/pc -DCMAKE_BUILD_TYPE=Debug -DUSE_PLAYER_MARIA=1 && cmake --build build/pc
 ```
 
 Run `sotn` and make sure that it starts.
