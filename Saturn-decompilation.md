@@ -2,20 +2,20 @@
 
 ### Overlays
 
-| File Name    | Stage                   |
-|--------------|-------------------------|
-| STAGE_00.PRG | Final Stage: Bloodlines |
-| STAGE_0X.PRG | Entrance (1st visit)    |
-| STAGE_01.PRG | Entrance (2nd visit)    |
-| STAGE_02.PRG | Alchemy Laboratory      |
-| STAGE_03.PRG | Marble Gallery          |
-| STAGE_04.PRG | Outer Wall              |
-| STAGE_14.PRG | Center / Maria Boss     |
-| STAGE_15.PRG | Underground Garden / Skeleton Leader |
-| STAGE_16.PRG | Cursed Prison           |
-| BOSS_02.PRG  | Slogra & Gaibon         |
-| LOGO.PRG     | Intro copyright logo    |
-| TITLE.PRG    | Title screen and main menu |
+| File Name    |     | Stage                   |
+|--------------|-----|-------------------------|
+| STAGE_00.PRG | ST0 | Final Stage: Bloodlines |
+| STAGE_0X.PRG | NO3 | Entrance (1st visit)    |
+| STAGE_01.PRG | NP3 | Entrance (2nd visit)    |
+| STAGE_02.PRG | NZ0 | Alchemy Laboratory      |
+| STAGE_03.PRG | NO0 | Marble Gallery          |
+| STAGE_04.PRG | NO1 |Outer Wall              |
+| STAGE_14.PRG | CEN | Center / Maria Boss     |
+| STAGE_15.PRG |     | Underground Garden / Skeleton Leader |
+| STAGE_16.PRG |     | Cursed Prison           |
+| BOSS_02.PRG  |     | Slogra & Gaibon         |
+| LOGO.PRG     |     |Intro copyright logo    |
+| TITLE.PRG    |     |Title screen and main menu |
 
 ### Memory mapping (Alucard)
 
