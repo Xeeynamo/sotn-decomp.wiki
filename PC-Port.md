@@ -171,6 +171,6 @@ Pointers are not the same length on 32-bit and 64-bit platforms. Any struct with
 | 20 | `rnz1_demo` | Reverse Clock Tower (Darkwing Bat) |
 | 21 | `rbo8` | Galamoth |
 | 22–26 | `no0` | Placeholder (no real demo) |
-| 27 | `rcen` | Dracula (final fight) |
-| 28 | `rbo6` | Shaft |
+| 27 | `rcen` | Shaft |
+| 28 | `rbo6` | Dracula (final fight) |
 | 29–31 | `no0` | Placeholder |
