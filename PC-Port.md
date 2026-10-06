@@ -144,3 +144,33 @@ The scratchpad is a special on-chip memory area on PS1. This doesn't exist on ot
 ### Struct alignment
 
 Pointers are not the same length on 32-bit and 64-bit platforms. Any struct with pointers in it is going to have alignment problems. Here's an example of this sort of fix: https://github.com/Xeeynamo/sotn-decomp/blob/d9f9d9c79c393c17207e9660de7698065da0416c/include/primitive.h#L16
+
+## Tactics demos
+| `--demo` | Overlay | Boss / content |
+|---|---|---|
+| 0 | `st0` | Prologue (Richter vs Dracula) |
+| 1 | `bo0` | Olrox |
+| 2 | `bo4` | Doppleganger10 |
+| 3 | `bo1` | Granfaloon (Legion) |
+| 4 | `bo2` | Werewolf & Minotaur |
+| 5 | `bo3` | Scylla |
+| 6 | `nz0_demo` | Alchemy Lab (Slogra & Gaibon) |
+| 7 | `bo5` | Hippogryph |
+| 8 | `rbo1` | Beelzebub |
+| 9 | `dre` | Succubus |
+| 10 | `nz1_demo` | Clock Tower (Karasuman) |
+| 11 | `rbo0` | Trevor / Grant / Sypha |
+| 12 | `rbo2` | Death |
+| 13 | `bo7` | Cerberus |
+| 14 | `bo6` | Richter |
+| 15 | `rbo3` | Medusa |
+| 16 | `rbo4` | The Creature |
+| 17 | `lib_demo` | Long Library (Lesser Demon) |
+| 18 | `rbo5` | Doppleganger40 |
+| 19 | `rbo7` | Akmodan II |
+| 20 | `rnz1_demo` | Reverse Clock Tower (Darkwing Bat) |
+| 21 | `rbo8` | Galamoth |
+| 22–26 | `no0` | Placeholder (no real demo) |
+| 27 | `rcen` | Dracula (final fight) |
+| 28 | `rbo6` | Shaft |
+| 29–31 | `no0` | Placeholder |
