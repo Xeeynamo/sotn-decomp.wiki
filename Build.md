@@ -60,8 +60,8 @@ make extract -j && echo "extract OK"
 # compile the code
 make build -j && echo "build OK"
 
-# confirm that the compiled code matches the original binary
-make check
+# (optional) confirm that the compiled code matches the original binary
+bin/sotn-assets check us
 ```
 
 ## Building
